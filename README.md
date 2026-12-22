@@ -6,9 +6,17 @@
 >
 > This is an extensible collection of independently scoped mappings. Each profile has its own evidence and claim boundaries; one profile does not expand the coverage of another.
 
-本リポジトリは株式会社AIアシュアランス（AI Assurance, Inc.、旧称：GhostDrift Mathematical Institute）による民間の技術成果です。G7、日本政府、OECD又はHAIPの公式プロジェクト、認証制度若しくは規制承認ではありません。
+本リポジトリは広島AIアシュアランス協議会（Hiroshima AI Assurance Council、HAAC）の公開技術成果の一つとして紹介されるマッピング集であり、株式会社AIアシュアランス（AI Assurance, Inc.、旧称：GhostDrift Mathematical Institute）が発行・維持しています。HAACは広島AIプロセス（HAIP）とは別の民間・独立の協議会です。G7、日本政府、OECD又はHAIPの公式プロジェクト、認証制度若しくは規制承認ではありません。
+
+## 掲載原則 / Inclusion principles
+
+領域別PoC・参照実装と、HAACの活動に関連する独立した技術研究を区別します。研究・実証主体、証拠の出所、発行者及び利用条件を明示し、他の企業・大学等の成果についても、特定の技術・事業者の採用を条件とせず、同じ義務・証拠・限界の基準で取り扱う方針です。掲載はHAACの共同研究であるとの認定、製品推奨、独立第三者監査又は商用利用許諾を意味しません。原研究の著作権・特許その他の権利及び利用条件は変更せず、各原典に従います。肯定的な結果だけでなく、比較方式で同様に得られた結果、未立証事項及び適用限界も明示します。
+
+This collection is presented as a public technical output associated with HAAC and is published and maintained by AI Assurance, Inc. Domain PoCs and reference implementations are distinguished from independently conducted related research. Other organisations' contributions may be considered under the same obligation, evidence and limitation criteria, without requiring adoption of a particular technology or vendor. Inclusion is not an endorsement, a joint-research designation, an independent audit or a new licence; source rights and terms remain unchanged.
 
 ## 公開Profile / Published profiles
+
+### 領域別実証・参照実装 / Domain PoCs and reference implementations
 
 | Profile | 対象 / Scope | 状態 |
 |---|---|---|
@@ -17,6 +25,17 @@
 | [`civic-ai-privacy`](profiles/civic-ai-privacy/README.md) | 合成データの模擬送信と出力採用について、目的・権限・送信先・累積開示などの条件を検証する。 | Published |
 | [`civic-ai-lifecycle`](profiles/civic-ai-lifecycle/README.md) | 派生情報への利用条件の承継・限定変更・継続利用と、指定した管理範囲の業務利用終了を検証する。 | Published |
 | [`joint-delivery-participation`](profiles/joint-delivery-participation/README.md) | 共同配送への追加参加条件・共同承認・引渡しを検証し、採算を別判定する。株式会社オンザリンクスとの共同PoC。 | Published |
+
+### 関連技術研究・数理的基盤 / Related technical research and mathematical foundations
+
+以下は株式会社AIアシュアランスによる独立研究の公開成果を、HAACの活動に関連する技術証拠として対応付けるものです。HAACの共同実証や第三者による独立評価とは区別します。
+
+| Profile | 対象 / Scope | 状態 |
+|---|---|---|
+| [`coffeebench-assurance`](profiles/coffeebench-assurance/README.md) | CoffeeBenchを用いた限定的な経済活動の保証研究。取引条件、正当な選択肢、履行・残存義務、証拠撤回後の再判定及び保証の経済性。 | Published |
+| [`gray-zone-assurance`](profiles/gray-zone-assurance/README.md) | 不確実性下の定量的な保証判断・観測条件・証拠保持・責任継続に関する形式的数理研究。CoffeeBenchとの限定的なモデル接続を含む。 | Published |
+
+両研究の形式的接続は、明示されたモデルと対応条件に限り参照します。実装全体の同値性、実運用での統合保証、原典CoffeeBenchへの公式統合又は経済的優位を示すものではありません。
 
 新しいマッピングは、既存Profileへ証拠を混ぜ込まず、`profiles/<slug>/`へ独立して追加します。Profile間のカバレッジは合算せず、全体のHAIP適合点・認証点も作りません。
 
@@ -67,6 +86,12 @@ profiles/
   joint-delivery-participation/
     README.md
     profile.toml
+  coffeebench-assurance/
+    README.md
+    profile.toml
+  gray-zone-assurance/
+    README.md
+    profile.toml
 ```
 
 新しいProfileを1件増やすたびに増えるのは2ファイルだけです。
@@ -99,7 +124,7 @@ python validate.py --self-test
 
 ### 公開範囲と統合PoCとの区別
 
-このマッピング集は、コールドチェーン1件・自治体AI3件・共同配送1件の独立Profileを収録します。自治体AIの統合PoCを独立Profileとして収録したものではなく、各Profileの証拠を足し合わせて統合運転の保証を主張しません。統合PoCの成果を紹介する場合は、その別リポジトリの実証範囲と、このマッピングの範囲を分けて説明します。
+このマッピング集は、コールドチェーン1件・自治体AI3件・共同配送1件の領域別Profileと、独立した関連技術研究2件（CoffeeBench Assurance、Gray-Zone Assurance）を収録します。自治体AIの統合PoCを独立Profileとして収録したものではなく、各Profileの証拠を足し合わせて統合運転の保証を主張しません。統合PoCの成果を紹介する場合は、その別リポジトリの実証範囲と、このマッピングの範囲を分けて説明します。
 
 各Profileの`snapshot_date`と固定コミットは証拠の参照時点です。説明・配置・発行者表記の修正を、実験の再実行日や新しい保証範囲へ読み替えません。回答採用Profileの実行用識別名は実フォルダに合わせた`civic-answer-adoption`です。既存の`profile_id`と参照元PoCのリポジトリ名は変更していません。
 

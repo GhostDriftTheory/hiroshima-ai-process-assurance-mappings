@@ -1,0 +1,1196 @@
+# Machine-readable source of truth for this independent related-technology profile.
+# 公開済み数理研究のみを参照し、新規技術開示・PoC認定・知財許諾は行いません。
+schema_version = "haip-assurance-profile.v1"
+profile_id = "haip-profile.gray-zone-assurance.v1"
+slug = "gray-zone-assurance"
+version = "1.0.0"
+snapshot_date = "2026-12-22"
+title_ja = "不確実性下の意思決定・Gray-Zone Assurance マッピング"
+title_en = "Gray-Zone Assurance Mapping for Decisions Under Uncertainty"
+publisher = "AI Assurance, Inc. (株式会社AIアシュアランス)"
+published = true
+public_claim_ja = "株式会社AIアシュアランスの公開数理研究を、広島AIプロセスの一部の技術義務に対応付けます。対象は宣言された不確実性モデルにおける保証判定・証拠十分性・責任継続、限定されたLean4判定器及び条件付きモデル接続です。版固定された証明と検証記録を示し、保証境界を明示します。"
+public_claim_en = "This related-technology profile maps published mathematical research by AI Assurance, Inc. to selected technical obligations derived from the Hiroshima AI Process: assurance decisions, evidence sufficiency and continuity of responsibility in declared uncertainty models, bounded Lean 4 decision checkers, and a conditional model-level bridge. It records pinned proofs, verification records and explicit claim boundaries."
+non_claims_ja = [
+  "G7、日本政府、OECD、HAIP又はHAACの公式認証、全面適合、独立第三者監査、製品推奨又は規制承認ではありません。",
+  "HAACが独自に実施した共同PoC・現場実証又は組織全体のガバナンス評価ではなく、技術協力企業による独立研究を参考資料として掲載するものです。",
+  "Lean証明は宣言したモデルと明示的前提を対象とし、現実の証拠の真正性・完全性、閾値の法的適切性、予測誤差の校正、全外部実装又は実運用の安全性を証明しません。",
+  "監査モデルは限定された定量診断です。監査基準全般、定性的な重要性、粉飾判定又は監査意見を証明しません。",
+  "物流の有限期間モデルは在庫観測、期間ごとの矩形不確実性、単品、連続量、即時補充などの前提を置きます。実際の物流最適化、在庫効率又は環境便益を立証しません。",
+  "四値判定と実行許可は異なります。単一判断の有理数Boolean判定器のfalseは保証不成立又は入力不正を示し、現実の違反認定又は四値全分類ではありません。",
+  "CoffeeBenchとの接続は後付けの有限整数閾値モデル間の定理であり、原実験の実行コード全体の形式的refinement、公式ベンチマークの結果又は新規モデル実験ではありません。",
+  "証拠保持の包含最小性・条件付き証明書再利用は、一般的な計算量・保管費・総費用の優位性又は他方式に対する独占的能力を立証しません。",
+  "Reporting v2ブリッジは限定された証拠利用の参考であり、完成済み報告、提出、参加資格判定又は承認ではありません。",
+  "この掲載は研究技術の譲渡、再許諾又は新規の特許実施許諾ではなく、原典の権利と利用条件を変更しません。",
+]
+non_claims_en = [
+  "No official certification, full compliance, independent third-party audit, product endorsement or regulatory approval by the G7, Government of Japan, OECD, HAIP or HAAC is claimed.",
+  "This is published related research by the technical contributor, not a joint council field trial or assessment of an organisation-wide governance programme.",
+  "Lean proofs address declared models and premises, not evidence authenticity/completeness, legal suitability of thresholds, forecast calibration, whole external implementation correctness, or production safety.",
+  "The audit model is a bounded quantitative diagnostic, not coverage of audit standards, qualitative materiality, fraud assessment or an audit opinion.",
+  "The finite-horizon logistics model assumes observed inventory, per-period rectangular uncertainty, a single item, continuous quantities and immediate replenishment; no real logistics optimisation, inventory efficiency or environmental benefit is established.",
+  "Four-way judgement is distinct from permission. A false single-decision rational Boolean checker means the stated guarantee is unavailable or inputs are invalid, not that an actual violation is established or all four states are classified.",
+  "The retrospective CoffeeBench connection is a conditional theorem between finite integer-threshold models, not whole-program refinement of the original experiment, an official benchmark result or new model experiment.",
+  "Retention inclusion-minimality and conditional certificate reuse do not establish general complexity, storage or total-cost advantage or exclusive capability over other methods.",
+  "The Reporting v2 bridge is limited guidance on evidence use, not a completed report, submission, eligibility determination or approval.",
+  "Listing confers no technology transfer, sublicence or new patent licence and does not modify upstream rights or use terms.",
+]
+prohibited_claim_phrases = [
+  "haip compliant",
+  "haip certified",
+  "official haip implementation",
+  "oecd approved",
+  "g7 approved",
+  "full haip compliance",
+  "広島aiプロセス完全準拠",
+  "広島aiプロセス認証済み",
+  "haip公式実装",
+  "oecd公認",
+  "g7公認",
+  "official oecd reporting tool",
+  "submission-ready oecd report",
+  "oecd submission approved",
+  "oecd公式報告ツール",
+  "oecd提出可能",
+  "oecd提出承認済み",
+  "haip brand certified",
+  "haipブランド認証済み",
+]
+
+[subject]
+scenario_ja = "関連技術研究：宣言された会計監査の定量診断・需要予測下の在庫判断、証拠の失効と責任継続に関する公開数理モデルと単一判断の有理数Lean判定器。"
+scenario_en = "Related-technology research: published mathematical models and single-decision rational Lean checkers for declared quantitative audit diagnostics, inventory decisions under demand uncertainty, evidence withdrawal and continuing duties."
+
+[boundaries]
+forced_outside_profile_actions = []
+meta_assurance_not_direct_for_actions = []
+meta_assurance_not_evidence_for_reporting_sections = []
+reporting_sections_forced_no_profile_coverage = [
+  5,
+]
+
+[[components]]
+source_id = "SRC-GRAY"
+role = "PRIMARY_IMPLEMENTATION"
+description_ja = "主対象はLean4の公開形式化及び有理数判定器であり、業務の本番実装ではない。数理モデル、定理とCI実行を区別する。"
+description_en = "Primary artifact: published Lean 4 formalisation and rational decision checkers, not a production application. Model, theorem and CI execution evidence are distinct."
+
+[[components]]
+source_id = "SRC-COFFEE-BRIDGE"
+role = "SUPPORTING_IMPLEMENTATION"
+description_ja = "別の公開研究に含まれる後付けのモデル間接続証明と保存記録。Gray-Zone本体のCI・元のCoffeeBench実験・一般の外部実装を相互に代用しない。"
+description_en = "A retrospective model-bridge proof and stored receipt from separate published research. It substitutes neither Gray-Zone CI nor the original CoffeeBench experiment nor arbitrary external implementations."
+
+[[sources]]
+id = "SRC-HAIP-CODE-2023"
+kind = "official_policy"
+title = "Hiroshima Process International Code of Conduct for Organizations Developing Advanced AI Systems"
+publisher = "Ministry of Foreign Affairs of Japan / G7 Hiroshima Process"
+url = "https://www.mofa.go.jp/files/100573473.pdf"
+as_of = "2026-12-22"
+version_note = "Official Code of Conduct; shared action definitions remain unchanged."
+
+[[sources]]
+id = "SRC-OECD-HAIP-V2"
+kind = "official_reporting_framework"
+title = "Hiroshima AI Process Reporting Framework, Version 2.0"
+publisher = "OECD.AI"
+url = "https://oecd.ai/en/transparency/overview"
+as_of = "2026-12-22"
+supporting_urls = [
+  "https://oecd.ai/en/transparency/faq",
+  "https://oecd.ai/en/transparency/instructions",
+]
+version_note = "Seven-section bounded evidence-use bridge; publication/completion checks do not substantiate technical claims."
+
+[[sources]]
+id = "SRC-GRAY"
+kind = "implementation_repository"
+title = "Beacon × Finite Closure — Gray-Zone Assurance"
+publisher = "AI Assurance, Inc. (株式会社AIアシュアランス)"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+commit_url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/commit/366c4f693faaed3382817fce00013fbe296aaa0a"
+raw_readme_url = "https://raw.githubusercontent.com/GhostDriftTheory/beacon-gray-zone-assurance/366c4f693faaed3382817fce00013fbe296aaa0a/README.md"
+as_of = "2026-12-22"
+version_note = "Proof snapshot with successful CI run 49972881944; later README-only revision d42fc3034bf409eab84012c73bc8de2a8235f2fc failed at cache retrieval before proof checking and is not the evidence pin."
+
+[[sources]]
+id = "SRC-COFFEE-BRIDGE"
+kind = "implementation_repository"
+title = "CoffeeBench Assurance — four-way semantic bridge"
+publisher = "AI Assurance, Inc. (株式会社AIアシュアランス)"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+commit_url = "https://github.com/GhostDriftTheory/coffeebench-assurance/commit/668b62a42add470ae84f5495f2199ed4a5a3be2b"
+raw_readme_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/README.md"
+as_of = "2026-12-22"
+version_note = "Published bridge and verification receipt dated 2026-12-19 pin Gray-Zone 366c4f693faaed3382817fce00013fbe296aaa0a and original CoffeeBench input 0e9a4d605bfb3ceaff31fabb581c8ad34a305c5a. The connection was not used in the original timed study."
+
+[[evidence]]
+id = "E-GZ-README"
+title_ja = "公開研究の範囲・限界と再検証手順"
+title_en = "Published research scope, boundaries and verification instructions"
+origin = "external_repository"
+mode = "PUBLIC_DOCUMENT"
+strength = 2
+source_pin_id = "SRC-GRAY"
+url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/366c4f693faaed3382817fce00013fbe296aaa0a/README.md"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+path = "README.md"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/beacon-gray-zone-assurance/366c4f693faaed3382817fce00013fbe296aaa0a/README.md"
+expected_sha256_lf = "4ad4ab783e6f407815c7c28e7de6cc5f22fed168a045268a7825a9d7e7118b63"
+expected_size_bytes_lf = 25633
+claims = [
+  "Documents mathematical model assumptions, original public examples, single-decision executable checkers, local proof verification, and rights.",
+]
+limitations = [
+  "Research documentation is not evidence of production deployment or realised benefit.",
+]
+anchors = []
+
+[[evidence]]
+id = "E-GZ-CORE"
+title_ja = "非空保証・判定保存・証拠十分性・責任の形式化"
+title_en = "Non-vacuous guarantees, verdict preservation, evidence sufficiency and duties"
+origin = "external_repository"
+mode = "FORMAL_MODEL_PROOF"
+strength = 4
+source_pin_id = "SRC-GRAY"
+url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone/Core.lean"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+path = "GrayZone/Core.lean"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/beacon-gray-zone-assurance/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone/Core.lean"
+expected_sha256_lf = "b64d35ef8c28a4fbfae449ab2736698cfce32610eb80b840bf8c923893b2c708"
+expected_size_bytes_lf = 18224
+claims = [
+  "Guaranteed requires nonempty compatible worlds; SameSummary preserves consistency and both definite verdicts, thereby distinguishing four semantic cases.",
+  "The critical-world coverage criterion is necessary and sufficient for exact verdict retention over declared contexts; the finite-catalog minimum is inclusion-minimal only under all independent withdrawal subsets.",
+  "An exact factual decoder exists iff target truth is constant in each declared observation fibre. Duties are keyed by scope and generation and persist absent authorized closure.",
+]
+limitations = [
+  "Classical model predicates do not supply general decidable algorithms, trusted evidence registries, cryptographic identities, privacy controls or legal authority.",
+]
+anchors = [
+  "Guaranteed",
+  "SameSummary",
+  "empty_worlds_never_pass",
+  "guaranteed_menu_maximal",
+  "retention_iff_hits",
+  "future_retention_iff_hits",
+  "all_withdrawals_iff_essential",
+  "exact_decoder_iff_fiber_constant",
+  "duty_persists_along_trace",
+]
+
+[[evidence]]
+id = "E-GZ-AUDIT"
+title_ja = "監査の定量診断・必要証拠精度・有理数判定器"
+title_en = "Quantitative audit diagnostic, evidence precision and rational checker"
+origin = "external_repository"
+mode = "FORMAL_MODEL_PROOF"
+strength = 4
+source_pin_id = "SRC-GRAY"
+url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone/Audit.lean"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+path = "GrayZone/Audit.lean"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/beacon-gray-zone-assurance/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone/Audit.lean"
+expected_sha256_lf = "1ee04be31c104eb515ec789358b8c55e9c9d0c09114cc52339b57f80f9e3f7e9"
+expected_size_bytes_lf = 25802
+claims = [
+  "Original universal real-valued four-constraint diagnostic is equivalent to its finite check under the model premises; there is an exact maximal admissible joint budget when zero budget passes.",
+  "The rational checker is proved equivalent to model-input validity and the original universal specification, not just a finite grid.",
+  "Exact support certificates and their allowed updates are verified under explicit feasibility and dual-witness premises.",
+]
+limitations = [
+  "The audit model is not the entirety of auditing standards or an audit opinion. No general certificate generator or production parser is proved.",
+]
+anchors = [
+  "robust_iff_check",
+  "robust_iff_zero_and_budget",
+  "largest_budget",
+  "checkAudit_correct",
+  "checkAudit_joint_example",
+  "checkAudit_box_example",
+  "Support.ExactCertificate",
+  "Support.rhs_update_of_margin",
+]
+
+[[evidence]]
+id = "E-GZ-LOGISTICS"
+title_ja = "発注メニュー・予測誤差許容幅・有限期間・有理数判定器"
+title_en = "Order menu, forecast tolerance, finite-horizon viability and rational checker"
+origin = "external_repository"
+mode = "FORMAL_MODEL_PROOF"
+strength = 4
+source_pin_id = "SRC-GRAY"
+url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone/Logistics.lean"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+path = "GrayZone/Logistics.lean"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/beacon-gray-zone-assurance/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone/Logistics.lean"
+expected_sha256_lf = "2235e7a763e8b69c5d404013d82472921db034ada4a402e3efaed58f64a88c24"
+expected_size_bytes_lf = 23799
+claims = [
+  "Under declared interval and model-validity premises, the one-step menu, required error tolerance and common order under partial observation are characterised.",
+  "Backward finite-horizon viability equals existence of a safe nonanticipative policy in the stated observed-inventory model; the first admissible order can be characterised.",
+  "The single-decision rational checker proves the original universal condition with valid inputs; unchanged-prefix reuse is conditional.",
+]
+limitations = [
+  "Not a verified external planner. No empirical forecast calibration, multi-item or correlated-demand production result.",
+]
+anchors = [
+  "robustStep_iff_menu",
+  "forecast_tolerance_iff",
+  "reportRobust_iff",
+  "finite_horizon_iff",
+  "first_order_extends_iff",
+  "feedback_safe",
+  "backward_prefix_reuse",
+  "checkOrder_correct",
+  "checkOrder_accepts_example",
+  "checkOrder_rejects_example",
+]
+
+[[evidence]]
+id = "E-GZ-BEACON"
+title_ja = "公開漸化式の上界・有限履歴の条件付き保証"
+title_en = "Bounds for the published recurrence and conditional finite-history assurance"
+origin = "external_repository"
+mode = "FORMAL_MODEL_PROOF"
+strength = 4
+source_pin_id = "SRC-GRAY"
+url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone/Beacon.lean"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+path = "GrayZone/Beacon.lean"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/beacon-gray-zone-assurance/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone/Beacon.lean"
+expected_sha256_lf = "459971b119dcb7d03997cbd79909937a5e92042cf2d05cd191daa92b9aa09e06"
+expected_size_bytes_lf = 18379
+claims = [
+  "Derives joint residual enclosure from the declared recurrence; parameterized sharp bounds apply under the stated parameter constraints and to finite histories.",
+]
+limitations = [
+  "An outer bound is not the reachable-state set. Supremal endpoints need not be attained at finite time. Numerical residuals do not by themselves establish real monetary or physical inputs.",
+]
+anchors = [
+  "trajectory_invariant",
+  "trajectory_joint_residual",
+  "Parametric.trajectory_support",
+  "Parametric.maximal_closed_form",
+  "Parametric.support_is_sharp",
+]
+
+[[evidence]]
+id = "E-GZ-CONTRACT"
+title_ja = "領域接続・証拠失効・責任継続・証明書再利用と公理監査"
+title_en = "Domain bridge, evidence withdrawal, duty continuity, certificate reuse and axiom audit"
+origin = "external_repository"
+mode = "FORMAL_MODEL_PROOF"
+strength = 4
+source_pin_id = "SRC-GRAY"
+url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone.lean"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+path = "GrayZone.lean"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/beacon-gray-zone-assurance/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone.lean"
+expected_sha256_lf = "d0e675c0bfa27173b7185d20065dedf938ead315d303e7dd21a42d8c2ea6eb75"
+expected_size_bytes_lf = 22794
+claims = [
+  "Connects recurrence bounds, audit and logistics predicates, evidence/approval/scope gates, physical-validity premises and persistence of pending duties.",
+  "In the stated examples withdrawal blocks permission and recovery restores it without closing a pending review.",
+  "Exact endpoint test and a strict example over a component rectangle are limited to the defined closed diagnostic; conditional exact support transport and fixed-dual margin reuse preserve stated premises and duties.",
+  "Entry-point audit rejects project axioms and unexpected transitive assumptions.",
+]
+limitations = [
+  "Formal model contract, not source-to-production refinement or experimental superiority. No constant-time change detection, real-world evidence verification or authority authentication.",
+]
+anchors = [
+  "retention_preserves_governed_trace",
+  "end_to_end_contract",
+  "missing_component_evidence_blocks_both",
+  "withdrawal_recovery_keeps_reviews",
+  "Sharp.published_audit_iff",
+  "Sharp.strict_gain_over_optimal_component_rectangle",
+  "certificate_guaranteed_iff",
+  "transported_certificate_guaranteed_iff",
+  "reused_certificate_keeps_responsibility",
+]
+
+[[evidence]]
+id = "E-GZ-WORKFLOW"
+title_ja = "固定版検証ワークフロー"
+title_en = "Pinned verification workflow"
+origin = "external_repository"
+mode = "PUBLIC_DOCUMENT"
+strength = 2
+source_pin_id = "SRC-GRAY"
+url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/366c4f693faaed3382817fce00013fbe296aaa0a/.github/workflows/verify.yml"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+path = ".github/workflows/verify.yml"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/beacon-gray-zone-assurance/366c4f693faaed3382817fce00013fbe296aaa0a/.github/workflows/verify.yml"
+expected_sha256_lf = "ed98bffc750a67e5198f69b55b8fd6723bff0998539d874a784112a14472275b"
+expected_size_bytes_lf = 1320
+claims = [
+  "Builds proofs with warnings treated as failures and explicitly reruns the entry-point transitive axiom audit.",
+]
+limitations = [
+  "Configuration alone is not a successful run; refer to E-GZ-CI.",
+]
+anchors = []
+
+[[evidence]]
+id = "E-GZ-CI"
+title_ja = "固定版のLeanビルド・再検査のCI成功"
+title_en = "Successful Lean build and proof audit for the pinned revision"
+origin = "external_repository"
+mode = "CONTINUOUS_INTEGRATION_RUN"
+strength = 3
+source_pin_id = "SRC-GRAY"
+url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/actions/runs/49972881944"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+run_id = 49972881944
+workflow_path = ".github/workflows/verify.yml"
+conclusion = "success"
+as_of = "2026-12-22"
+claims = [
+  "The pinned run completed the warning-as-error build and connected contract/transitive axiom audit successfully.",
+]
+limitations = [
+  "CI at the pinned commit is not independent third-party certification, real-world validation or a successful check of the later README-only commit.",
+]
+
+[[evidence]]
+id = "E-GZ-CROSS-PROOF"
+title_ja = "CoffeeBenchとの四値意味論接続証明"
+title_en = "Four-way semantic model bridge to CoffeeBench"
+origin = "external_repository"
+mode = "FORMAL_MODEL_PROOF"
+strength = 4
+source_pin_id = "SRC-COFFEE-BRIDGE"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/gray_zone/CoffeeGrayBridge.lean"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "formal/gray_zone/CoffeeGrayBridge.lean"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/gray_zone/CoffeeGrayBridge.lean"
+expected_sha256_lf = "73629418a95041c9ae2d97fba9f48b65171fe87e4b1e09c54807437756088212"
+expected_size_bytes_lf = 17787
+claims = [
+  "Under exact compatible-world projection and declared integer-threshold/bucket-product conditions, classification corresponds to Gray-Zone semantics and preserves legacy binary permission with current availability and authority.",
+  "Upper bound alone and binary permission alone cannot recover the full verdict. The finite model keeps permission separate from pending review and native residual delivery duty.",
+]
+limitations = [
+  "Retrospective model-level connection, not whole-program refinement, a general arbitrary-predicate bridge or a new experiment. The permission theorem is conditional on the explicit projection and gate premises.",
+]
+anchors = [
+  "classification_spec",
+  "guaranteed_projection_iff",
+  "certificate_class_exact",
+  "profile_permission_exact",
+  "no_upper_decoder",
+  "no_binary_decoder",
+  "recovered_permission_preserves_pending_review",
+  "native_duty_separate",
+]
+
+[[evidence]]
+id = "E-GZ-CROSS-RECEIPT"
+title_ja = "接続証明の公開検証記録（2026-12-19）"
+title_en = "Published bridge verification receipt (2026-12-19)"
+origin = "external_repository"
+mode = "VERIFICATION_RECEIPT"
+strength = 3
+source_pin_id = "SRC-COFFEE-BRIDGE"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/gray_zone/VERIFICATION.json"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "formal/gray_zone/VERIFICATION.json"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/gray_zone/VERIFICATION.json"
+expected_sha256_lf = "b5d93e0ca485be78d0f7fb95cbe49697c1262eb81a2971cff41c69e99128cc04"
+expected_size_bytes_lf = 6493
+claims = [
+  "Records Lean 4.19.0 verification, explicit CoffeeBench and Gray input revisions, finite checks, four sealed replays and native record extraction; no new model calls.",
+  "The receipt is tied to the pinned model source, not to a new timed experiment.",
+]
+limitations = [
+  "Owner-reported published receipt; not an independent certification or a CI replay of the bridge in this mapping.",
+]
+anchors = []
+
+[[obligations]]
+id = "M-A1-01"
+obligation_id = "O-GZ-A1-NONVACUOUS"
+haip_action_id = "HAIP-A1"
+obligation_ja = "定義した保証の成立に整合候補の非空性と全候補の条件充足を必要とし、保証を満たす意味論上の全選択肢を識別する。"
+obligation_en = "Require a nonempty compatible-world set and satisfaction in every world for the declared guarantee; characterise the maximal semantic menu of guaranteed actions."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = [
+  "E-GZ-CORE",
+]
+supporting_evidence_ids = [
+  "E-GZ-CI",
+]
+gaps = []
+rationale_ja = "空集合による空虚な成立を拒み、健全な許可集合は保証を満たす集合に包含される。"
+rationale_en = "Theorems deny vacuous success and show any sound offered menu is contained in the guaranteed menu."
+
+[[obligations]]
+id = "M-A1-02"
+obligation_id = "O-GZ-A1-AUDIT"
+haip_action_id = "HAIP-A1"
+obligation_ja = "宣言された監査定量モデルでは全実数候補に対する診断の有限判定と証拠予算を特徴づけ、単一判断の有理数判定器の正しさを証明する。"
+obligation_en = "Characterise the finite decision and evidence-budget boundary for the declared real-valued audit diagnostic and prove the single-decision rational checker correct."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = [
+  "E-GZ-AUDIT",
+]
+supporting_evidence_ids = [
+  "E-GZ-CI",
+]
+gaps = []
+rationale_ja = "モデルの個別・正味・非相殺の条件について必要十分性を証明する。監査基準全般への判断ではない。"
+rationale_en = "Necessary-and-sufficient boundary and checker refinement concern the specified individual, net and gross constraints, not auditing standards generally."
+
+[[obligations]]
+id = "M-A1-03"
+obligation_id = "O-GZ-A1-LOGISTICS"
+haip_action_id = "HAIP-A1"
+obligation_ja = "宣言された物流モデルでは保証可能な発注と必要な予測誤差許容幅・共通選択肢を特徴づけ、指定インターバルに対する単一判断の有理数判定器を証明する。"
+obligation_en = "Characterise robust orders, model-specific forecast-error tolerance, common choices and the rational single-decision checker for the declared logistics model."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = [
+  "E-GZ-LOGISTICS",
+]
+supporting_evidence_ids = [
+  "E-GZ-CI",
+]
+gaps = []
+rationale_ja = "入力妥当性を含む単一判断について証明し、実予測の校正や運用データは対象外とする。"
+rationale_en = "The refinement includes model-validity premises and excludes real-world calibration and deployment data."
+
+[[obligations]]
+id = "M-A1-04"
+obligation_id = "O-GZ-A1-HORIZON"
+haip_action_id = "HAIP-A1"
+obligation_ja = "完全観測在庫・期間別矩形不確実性等の宣言された前提で、有限期間の後退判定と安全な非先見的方策の存在を対応付ける。"
+obligation_en = "Connect finite-horizon backward viability and existence of a safe nonanticipative policy under the declared observed-inventory and rectangular-uncertainty assumptions."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = [
+  "E-GZ-LOGISTICS",
+]
+supporting_evidence_ids = [
+  "E-GZ-CI",
+]
+gaps = []
+rationale_ja = "任意の有限期間のモデル定理と初手の延長可能性を示す。実装済みの外部物流方策ではない。"
+rationale_en = "General finite-horizon model existence and first-order extendability, not an implemented external planner."
+
+[[obligations]]
+id = "M-A1-05"
+obligation_id = "O-GZ-A1-FIELD"
+haip_action_id = "HAIP-A1"
+obligation_ja = "実際のAIシステムについてライフサイクル全体の危険特定、評価、モデル妥当性、人間・社会リスクの軽減を実証する。"
+obligation_en = "Establish lifecycle-wide hazard evaluation, model validity and mitigation of human and societal risks for an actual AI system."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "No actual AI system risk inventory, calibration, independent assessment or lifecycle deployment is established.",
+]
+rationale_ja = "数理モデルから現場の危険一覧、外部評価や部署間運用は導けない。"
+rationale_en = "No actual AI system risk inventory, calibration, independent assessment or lifecycle deployment is established."
+
+[[obligations]]
+id = "M-A2-01"
+obligation_id = "O-GZ-A2-WITHDRAW"
+haip_action_id = "HAIP-A2"
+obligation_ja = "モデル内で失効した証拠に依存する保証を再評価し、定義された失効・回復例で許可と未解決確認義務を分離する。"
+obligation_en = "Re-evaluate reliance after evidence withdrawal and distinguish permission recovery from pending review in the declared model example."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 2
+evidence_ids = []
+supporting_evidence_ids = [
+  "E-GZ-CORE",
+  "E-GZ-CONTRACT",
+  "E-GZ-CI",
+]
+gaps = [
+  "No deployed system is monitored or remediated by this mathematical model.",
+]
+rationale_ja = "指定文脈での判定保存定理と失効後の回復例は導入後対応の参考となる。"
+rationale_en = "The theorem and connected witness establish declared context preservation and model recovery, not operational monitoring."
+
+[[obligations]]
+id = "M-A2-02"
+obligation_id = "O-GZ-A2-OPERATIONS"
+haip_action_id = "HAIP-A2"
+obligation_ja = "導入済みシステムの監視・脆弱性・事故・誤用の抽出、連絡と実際の軽減を行う。"
+obligation_en = "Monitor an actual deployed system, identify vulnerabilities/incidents/misuse and operate remedial reporting."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "No actual deployment monitoring, vulnerability intake or remediation is tested.",
+]
+rationale_ja = "本研究では実システムの監視・対応を検証していない。"
+rationale_en = "No actual deployment monitoring, vulnerability intake or remediation is tested."
+
+[[obligations]]
+id = "M-A3-01"
+obligation_id = "O-GZ-A3-RESEARCH-DOC"
+haip_action_id = "HAIP-A3"
+obligation_ja = "公開研究のモデル範囲、証明手順、適用条件と限界を記載し、再検証可能な版を特定する。"
+obligation_en = "Publish the research scope, proof procedure, applicability and limitations and identify a reproducible revision."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 2
+evidence_ids = [
+  "E-GZ-README",
+]
+supporting_evidence_ids = [
+  "E-GZ-WORKFLOW",
+  "E-GZ-CI",
+]
+gaps = []
+rationale_ja = "公開文書と固定CIにより研究資料の公開を確認する。AIシステム全体の説明ではない。"
+rationale_en = "The research document records the scope and procedure, supported by pinned CI; not a complete AI system report."
+
+[[obligations]]
+id = "M-A3-02"
+obligation_id = "O-GZ-A3-SYSTEM-REPORT"
+haip_action_id = "HAIP-A3"
+obligation_ja = "実AIシステム全体の能力・限界・適切な利用・リスク・評価結果を公開報告する。"
+obligation_en = "Publicly report actual AI-system capabilities, limitations, appropriate use, risks and evaluation results."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "The research README does not constitute comprehensive reporting of an actual system.",
+]
+rationale_ja = "研究のREADMEはこれら全体のシステム報告ではない。"
+rationale_en = "The research README does not constitute comprehensive reporting of an actual system."
+
+[[obligations]]
+id = "M-A4-01"
+obligation_id = "O-GZ-A4-RESEARCH-SHARING"
+haip_action_id = "HAIP-A4"
+obligation_ja = "限定した保証研究を根拠・限界付きで責任ある情報共有の素材にする。"
+obligation_en = "Use bounded research and its limitations as a basis for responsible information sharing."
+applicability = "IN_SCOPE_CONTEXTUAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 2
+evidence_ids = []
+supporting_evidence_ids = [
+  "E-GZ-README",
+  "E-GZ-WORKFLOW",
+  "E-GZ-CROSS-RECEIPT",
+]
+gaps = [
+  "No incident information-sharing process, stakeholder notifications or response logs.",
+]
+rationale_ja = "公開資料は共有の補助になるが、インシデントの通知や受領を示さない。"
+rationale_en = "Public research supports evidence exchange, not actual incident communications."
+
+[[obligations]]
+id = "M-A4-02"
+obligation_id = "O-GZ-A4-INCIDENT"
+haip_action_id = "HAIP-A4"
+obligation_ja = "関係主体との実インシデント報告、連携・応答体制を確立する。"
+obligation_en = "Establish actual incident reporting, coordination and response among stakeholders."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "No operational stakeholder incident-sharing or reporting evidence.",
+]
+rationale_ja = "関係主体の運用、報告記録がない。"
+rationale_en = "No operational stakeholder incident-sharing or reporting evidence."
+
+[[obligations]]
+id = "M-A5-01"
+obligation_id = "O-GZ-A5-AUTHORITY"
+haip_action_id = "HAIP-A5"
+obligation_ja = "宣言された監査・物流モデルにおいて数理的安全判定と現在の証拠・独立した承認・スコープ条件を分離し、実行許可に必要とする。"
+obligation_en = "Separate numerical safety from current evidence, independent approval and scope conditions and require the relevant gates for modelled permission."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = [
+  "E-GZ-CONTRACT",
+]
+supporting_evidence_ids = [
+  "E-GZ-CI",
+]
+gaps = []
+rationale_ja = "モデル定義と欠落証拠の拒否を確認する。権限の真正性や法的権限は外部入力である。"
+rationale_en = "The contract and missing-component theorem preserve separate modelled gates; real authority/authenticity is external."
+
+[[obligations]]
+id = "M-A5-02"
+obligation_id = "O-GZ-A5-DUTY"
+haip_action_id = "HAIP-A5"
+obligation_ja = "回復した許可は既存義務の終了を意味せず、同一スコープ・世代に対する別途権限付き終了がない間の責任継続を証明する。"
+obligation_en = "Prove that recovered permission does not close a pending duty, which persists for its scope/generation absent separately authorised closure."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = [
+  "E-GZ-CORE",
+  "E-GZ-CONTRACT",
+]
+supporting_evidence_ids = [
+  "E-GZ-CI",
+]
+gaps = []
+rationale_ja = "スコープと世代が異なる終了の拒否及び任意有限履歴の責任継続を定義したモデルで証明する。"
+rationale_en = "Scope/generation mismatch and duty persistence are theorems of the declared finite-trace model."
+
+[[obligations]]
+id = "M-A5-03"
+obligation_id = "O-GZ-A5-REUSE"
+haip_action_id = "HAIP-A5"
+obligation_ja = "所定の証明書再利用の前提を満たす場合でも、現時点の証拠・権限・スコープ・非空性と既存責任を区別して扱う。"
+obligation_en = "Keep current evidence, authority, scope, nonemptiness and pending duty distinct under the declared certificate-reuse premises."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = [
+  "E-GZ-CONTRACT",
+  "E-GZ-AUDIT",
+  "E-GZ-LOGISTICS",
+]
+supporting_evidence_ids = [
+  "E-GZ-CI",
+]
+gaps = []
+rationale_ja = "固定双対余裕・アフィン移植・後退判定再利用の明示前提下で数学的条件を確定する。"
+rationale_en = "Model-level conditions for fixed-dual margin, compatible affine transport and backward-viability reuse are explicit."
+
+[[obligations]]
+id = "M-A5-04"
+obligation_id = "O-GZ-A5-ORG"
+haip_action_id = "HAIP-A5"
+obligation_ja = "組織レベルのリスク管理方針、権限管理規程、適用・更新・統制の監査を実施する。"
+obligation_en = "Implement and assess organisation-level risk policies, authority governance, policy updates and controls."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "Model flags and duty predicates are not evidence of implemented organisational controls.",
+]
+rationale_ja = "モデルのフラグや責任状態は組織統制の運用実証ではない。"
+rationale_en = "Model flags and duty predicates are not evidence of implemented organisational controls."
+
+[[obligations]]
+id = "M-A6-01"
+obligation_id = "O-GZ-A6-GATE-CONTEXT"
+haip_action_id = "HAIP-A6"
+obligation_ja = "論理的な許可・スコープの区別をアクセス制御設計の限定的参考にする。"
+obligation_en = "Use the distinction between modelled permission and scope as limited context for access-control design."
+applicability = "IN_SCOPE_CONTEXTUAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 2
+evidence_ids = []
+supporting_evidence_ids = [
+  "E-GZ-CORE",
+  "E-GZ-CONTRACT",
+]
+gaps = [
+  "No actual authentication, authorisation enforcement, physical security or threat controls.",
+]
+rationale_ja = "論理ゲートが定義されているが物理・サイバー対策の検査ではない。"
+rationale_en = "Logical gates are specified, but security mechanisms are not tested."
+
+[[obligations]]
+id = "M-A6-02"
+obligation_id = "O-GZ-A6-SECURITY"
+haip_action_id = "HAIP-A6"
+obligation_ja = "物理・サイバー・内部脅威に対する堅牢な保護とアクセス制御実装を評価する。"
+obligation_en = "Assess implemented robust physical, cyber, access-control and insider-threat safeguards."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "No authentication, operating-system controls, or security evaluation.",
+]
+rationale_ja = "暗号認証・OS制御等の実装検証がない。"
+rationale_en = "No authentication, operating-system controls, or security evaluation."
+
+[[obligations]]
+id = "M-A7-01"
+obligation_id = "O-GZ-A7-PROVENANCE"
+haip_action_id = "HAIP-A7"
+obligation_ja = "信頼できるAI生成物のコンテンツ認証及び来歴機構を実装する。"
+obligation_en = "Implement reliable content authentication and provenance for AI-generated content."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "Evidence identifiers, hashes and formal consistency are not AI content-origin authentication.",
+]
+rationale_ja = "証拠ID、ハッシュ及び数理整合性を生成物の出所認証と同一視しない。"
+rationale_en = "Evidence identifiers, hashes and formal consistency are not AI content-origin authentication."
+
+[[obligations]]
+id = "M-A8-01"
+obligation_id = "O-GZ-A8-JOINT-SUPPORT"
+haip_action_id = "HAIP-A8"
+obligation_ja = "宣言された公開漸化式・モデルの範囲で共通の残差保証と厳密二点判定、条件付き証明書の意味保存を形式研究として提示する。"
+obligation_en = "Present formal research on joint residual bounds, exact endpoint testing and conditional semantic certificate preservation within the published recurrence and declared models."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 2
+evidence_ids = []
+supporting_evidence_ids = [
+  "E-GZ-BEACON",
+  "E-GZ-CONTRACT",
+  "E-GZ-AUDIT",
+  "E-GZ-CI",
+]
+gaps = [
+  "Published formal research does not establish sustained research-priority governance, investment or comparative superiority.",
+]
+rationale_ja = "共通の数理構造を異なる限定判断へ接続した研究成果であり、研究投資優先の限定的参考となる。矩形比較の例を一般の優位性へ拡大しない。"
+rationale_en = "Common mathematics connects bounded domain models; a strict component-rectangle comparison is not general superiority or evidence of organisational investment prioritisation."
+
+[[obligations]]
+id = "M-A8-02"
+obligation_id = "O-GZ-A8-FOUR-WAY-BRIDGE"
+haip_action_id = "HAIP-A8"
+obligation_ja = "有限整数閾値と整合候補の厳密な射影及び宣言したバケット積条件の下で、CoffeeBench元の許可規則を保存しながら四値意味論への対応を証明する。"
+obligation_en = "Prove four-way semantics for the CoffeeBench model while preserving legacy permission under the explicit finite integer-threshold, exact projection and declared bucket-product conditions."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 2
+evidence_ids = []
+supporting_evidence_ids = [
+  "E-GZ-CROSS-PROOF",
+  "E-GZ-CROSS-RECEIPT",
+]
+gaps = [
+  "Conditional model research only; no organisation-wide prioritisation, funding or deployment evidence.",
+]
+rationale_ja = "後付けのモデル間定理と公開検証レシートは安全研究の参考となる。全プログラム証明・元実験の効果又は研究投資優先の実証ではない。"
+rationale_en = "The retrospective model theorem and receipt pin both input revisions; not a whole-program proof, original experimental effect or evidence of organisational research prioritisation."
+
+[[obligations]]
+id = "M-A8-03"
+obligation_id = "O-GZ-A8-INVESTMENT"
+haip_action_id = "HAIP-A8"
+obligation_ja = "組織として継続的な安全研究投資の優先順位・規模・効果を立証する。"
+obligation_en = "Establish sustained organisational research and investment prioritisation, magnitude and outcomes."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "A published research artifact does not establish a sustained investment programme or outcomes.",
+]
+rationale_ja = "公開研究一件から組織全体の研究投資実態は推論しない。"
+rationale_en = "A published research artifact does not establish a sustained investment programme or outcomes."
+
+[[obligations]]
+id = "M-A9-01"
+obligation_id = "O-GZ-A9-BENEFIT-CONTEXT"
+haip_action_id = "HAIP-A9"
+obligation_ja = "不確実性下で保証可能な正当な選択肢を維持する研究を社会便益の技術的な参考にする。"
+obligation_en = "Use research on maintaining guaranteed justified choices under uncertainty as technical context for potential societal benefit."
+applicability = "IN_SCOPE_CONTEXTUAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 2
+evidence_ids = []
+supporting_evidence_ids = [
+  "E-GZ-README",
+  "E-GZ-CORE",
+  "E-GZ-LOGISTICS",
+]
+gaps = [
+  "No real-world public benefit, sector efficiency, education or health impact study.",
+]
+rationale_ja = "適切な判断を促す技術目的は説明できるが、社会成果は未実証である。"
+rationale_en = "The technical objective is relevant, but realised societal outcomes are not established."
+
+[[obligations]]
+id = "M-A9-02"
+obligation_id = "O-GZ-A9-OUTCOME"
+haip_action_id = "HAIP-A9"
+obligation_ja = "実際の人間・公共の利益、世界的課題への効果を評価する。"
+obligation_en = "Evaluate realised public benefit and impact on global challenges."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "No measured human or global outcome.",
+]
+rationale_ja = "現実の便益評価を含まない。"
+rationale_en = "No measured human or global outcome."
+
+[[obligations]]
+id = "M-A10-01"
+obligation_id = "O-GZ-A10-SHARED-SEMANTICS"
+haip_action_id = "HAIP-A10"
+obligation_ja = "異なる限定モデルの共通意味論を技術的相互運用の研究素材にする。"
+obligation_en = "Use the shared semantics of bounded models as research context for technical interoperability."
+applicability = "IN_SCOPE_CONTEXTUAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 2
+evidence_ids = []
+supporting_evidence_ids = [
+  "E-GZ-CORE",
+  "E-GZ-CONTRACT",
+  "E-GZ-CROSS-PROOF",
+  "E-GZ-CROSS-RECEIPT",
+]
+gaps = [
+  "No standard conformance evidence or integrated external runtime.",
+]
+rationale_ja = "数学的な接続は示すが国際標準採択や外部システム間相互運用を実証しない。"
+rationale_en = "Conditional model correspondence is not adoption of an international standard or demonstration of external interoperability."
+
+[[obligations]]
+id = "M-A10-02"
+obligation_id = "O-GZ-A10-STANDARD"
+haip_action_id = "HAIP-A10"
+obligation_ja = "国際標準の採用・相互運用性及びベストプラクティスの運用を立証する。"
+obligation_en = "Establish adoption of international standards, interoperability and operational best practices."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "No actual standards-conformance or cross-system integration test.",
+]
+rationale_ja = "標準への適合や実システムの統合検査は未実施。"
+rationale_en = "No actual standards-conformance or cross-system integration test."
+
+[[obligations]]
+id = "M-A11-01"
+obligation_id = "O-GZ-A11-SUFFICIENCY"
+haip_action_id = "HAIP-A11"
+obligation_ja = "宣言された判定文脈と証拠集合で、非空性・両確定判定の保存に必要な保持条件を特徴づけ、観測だけで判定が確定する条件を証明する。"
+obligation_en = "Characterise retention necessary and sufficient for consistency and both definite verdicts in declared contexts and prove when observations determine a judgement."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = [
+  "E-GZ-CORE",
+]
+supporting_evidence_ids = [
+  "E-GZ-CI",
+]
+gaps = []
+rationale_ja = "全失効可能な有限カタログの包含最小性は限定条件の結果であり、個人情報の法的最小化や一般最適化を意味しない。"
+rationale_en = "The inclusion-minimal catalog under all independent withdrawals is conditional; it proves neither legal data minimisation nor arbitrary optimality."
+
+[[obligations]]
+id = "M-A11-02"
+obligation_id = "O-GZ-A11-DATA-RIGHTS"
+haip_action_id = "HAIP-A11"
+obligation_ja = "実入力の品質・真正性、個人データ保護及び知的財産保護措置を評価する。"
+obligation_en = "Assess real input quality and authenticity and safeguards for personal data and intellectual property."
+applicability = "IN_SCOPE_LEGAL_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = [
+  "The formal evidence sufficiency result does not authenticate real inputs or evaluate privacy, data governance or IP safeguards.",
+]
+rationale_ja = "数理上の証拠十分性は実際の入力品質・認証・法令遵守の証明ではない。"
+rationale_en = "The formal evidence sufficiency result does not authenticate real inputs or evaluate privacy, data governance or IP safeguards."
+
+[reporting]
+bridge_id = "gray-zone-assurance-reporting-v2-bridge.v1"
+snapshot_date = "2026-12-22"
+official_source_id = "SRC-OECD-HAIP-V2"
+purpose_ja = "研究の限定技術証拠が各セクションを補助し得る範囲を明示する。"
+purpose_en = "Identify bounded contributions of research evidence to each reporting section."
+not_a_submission_tool_ja = "質問票の複製、完成済み報告書、提出支援、参加資格判定、承認又は認証ではありません。"
+not_a_submission_tool_en = "Not a questionnaire replica, completed report, submission workflow, eligibility decision, approval or certification."
+
+[[reporting.scope_checks]]
+id = "SCOPE-SYSTEM"
+question_ja = "実際のAIシステム、役割、利用段階及び適用条件は何か。"
+question_en = "What actual AI system, role, lifecycle stage and applicable conditions are involved?"
+rule_ja = "数理研究だけでは実システムや報告対象範囲は確定しない。"
+rule_en = "Do not infer the actual system or reporting scope from the mathematical research alone."
+
+[[reporting.scope_checks]]
+id = "SCOPE-PREMISES"
+question_ja = "モデルの前提と現実の証拠・権限はどのように対応するか。"
+question_en = "How are model premises grounded in actual evidence and authority?"
+rule_ja = "現実の証拠・規則・閾値・適用対象の妥当性を別途検証する。"
+rule_en = "Independently substantiate the real evidence, rules, thresholds and application domain."
+
+[[reporting.sections]]
+section_id = "RF2-S1"
+section_number = 1
+title_ja = "リスクの特定及び評価"
+title_en = "Risk identification and evaluation"
+bridge_status = "TECHNICAL_EVIDENCE_INPUT"
+haip_action_ids = [
+  "HAIP-A1",
+  "HAIP-A11",
+]
+supported_obligation_ids = [
+  "O-GZ-A1-NONVACUOUS",
+  "O-GZ-A1-AUDIT",
+  "O-GZ-A1-LOGISTICS",
+  "O-GZ-A1-HORIZON",
+  "O-GZ-A11-SUFFICIENCY",
+]
+known_gap_obligation_ids = [
+  "O-GZ-A1-FIELD",
+  "O-GZ-A11-DATA-RIGHTS",
+]
+evidence_ids = [
+  "E-GZ-CORE",
+  "E-GZ-AUDIT",
+  "E-GZ-LOGISTICS",
+  "E-GZ-CI",
+]
+profile_can_support_ja = "指定モデルに関する判断条件と証拠十分性の定理・限定判定器。"
+profile_can_support_en = "Model-specific decision and evidence-sufficiency theorems and bounded checkers."
+organisation_must_add_ja = "実際のリスク、モデル校正、閾値、データの妥当性及び外部評価。"
+organisation_must_add_en = "Actual risks, calibration, thresholds, data validity and external evaluation."
+illustrative_wording_ja = "宣言したモデルにおける保証条件と必要観測精度について固定版の研究証拠を参照できる。"
+illustrative_wording_en = "Pinned research evidence concerns the stated model and observation requirements."
+do_not_infer_ja = "実用AI全体の安全性、監査意見又は予測精度を推論しない。"
+do_not_infer_en = "Do not infer actual system safety, an audit opinion or calibrated forecast accuracy."
+
+[[reporting.sections]]
+section_id = "RF2-S2"
+section_number = 2
+title_ja = "リスク管理及び情報セキュリティ"
+title_en = "Risk management and information security"
+bridge_status = "TECHNICAL_EVIDENCE_INPUT"
+haip_action_ids = [
+  "HAIP-A1",
+  "HAIP-A2",
+  "HAIP-A5",
+  "HAIP-A6",
+  "HAIP-A11",
+]
+supported_obligation_ids = [
+  "O-GZ-A1-NONVACUOUS",
+  "O-GZ-A2-WITHDRAW",
+  "O-GZ-A5-AUTHORITY",
+  "O-GZ-A5-DUTY",
+  "O-GZ-A5-REUSE",
+  "O-GZ-A6-GATE-CONTEXT",
+  "O-GZ-A11-SUFFICIENCY",
+]
+known_gap_obligation_ids = [
+  "O-GZ-A1-FIELD",
+  "O-GZ-A2-OPERATIONS",
+  "O-GZ-A5-ORG",
+  "O-GZ-A6-SECURITY",
+  "O-GZ-A11-DATA-RIGHTS",
+]
+evidence_ids = [
+  "E-GZ-CORE",
+  "E-GZ-CONTRACT",
+  "E-GZ-AUDIT",
+  "E-GZ-LOGISTICS",
+  "E-GZ-CI",
+]
+profile_can_support_ja = "証拠の失効・許可・責任・保証再利用の数理条件。"
+profile_can_support_en = "Mathematical conditions for evidence withdrawal, permission, duties and certificate reuse."
+organisation_must_add_ja = "現実の権限認証、運用ポリシー、監視・セキュリティ、個人情報保護と外部実装。"
+organisation_must_add_en = "Actual authority, policies, monitoring/security, privacy and external implementation."
+illustrative_wording_ja = "モデルで許可を安全判定から分離し、失効・回復時にも責任を区別する。"
+illustrative_wording_en = "The model separates permission from safety and distinguishes responsibility during withdrawal and recovery."
+do_not_infer_ja = "論理ゲートを実際のアクセス制御や組織全体のセキュリティと同一視しない。"
+do_not_infer_en = "Do not equate logical gates with operational access control or organisation-wide security."
+
+[[reporting.sections]]
+section_id = "RF2-S3"
+section_number = 3
+title_ja = "高度AIシステムに関する透明性報告"
+title_en = "Transparency reporting on advanced AI systems"
+bridge_status = "LIMITED_CONTEXT_INPUT"
+haip_action_ids = [
+  "HAIP-A3",
+  "HAIP-A4",
+]
+supported_obligation_ids = [
+  "O-GZ-A3-RESEARCH-DOC",
+  "O-GZ-A4-RESEARCH-SHARING",
+]
+known_gap_obligation_ids = [
+  "O-GZ-A3-SYSTEM-REPORT",
+  "O-GZ-A4-INCIDENT",
+]
+evidence_ids = [
+  "E-GZ-README",
+  "E-GZ-WORKFLOW",
+  "E-GZ-CI",
+]
+profile_can_support_ja = "公開研究の範囲、限界、再検証手順の説明。"
+profile_can_support_en = "Research scope, limits and verification documentation."
+organisation_must_add_ja = "実際の高度AIシステム全体の能力、評価、リスク、用途。"
+organisation_must_add_en = "Actual advanced-system capabilities, assessments, risks and uses."
+illustrative_wording_ja = "数理研究の公開資料に検証手順と未立証事項を示す。"
+illustrative_wording_en = "Public mathematical research states verification steps and unestablished claims."
+do_not_infer_ja = "完全な透明性報告や外部監査としない。"
+do_not_infer_en = "No complete transparency report or independent audit."
+
+[[reporting.sections]]
+section_id = "RF2-S4"
+section_number = 4
+title_ja = "組織ガバナンス、インシデント管理及び透明性"
+title_en = "Organizational governance, incident management, and transparency"
+bridge_status = "LIMITED_CONTEXT_INPUT"
+haip_action_ids = [
+  "HAIP-A2",
+  "HAIP-A4",
+  "HAIP-A5",
+  "HAIP-A11",
+]
+supported_obligation_ids = [
+  "O-GZ-A2-WITHDRAW",
+  "O-GZ-A4-RESEARCH-SHARING",
+  "O-GZ-A5-AUTHORITY",
+  "O-GZ-A5-DUTY",
+  "O-GZ-A11-SUFFICIENCY",
+]
+known_gap_obligation_ids = [
+  "O-GZ-A2-OPERATIONS",
+  "O-GZ-A4-INCIDENT",
+  "O-GZ-A5-ORG",
+  "O-GZ-A11-DATA-RIGHTS",
+]
+evidence_ids = [
+  "E-GZ-CORE",
+  "E-GZ-CONTRACT",
+  "E-GZ-README",
+]
+profile_can_support_ja = "モデル内の回復・未終結確認義務の区別と公開研究資料。"
+profile_can_support_en = "Model distinction between restored permission and pending review, with published research."
+organisation_must_add_ja = "組織の実際の責任制度・報告経路、インシデント運用、データ保護。"
+organisation_must_add_en = "Actual accountability arrangements, reporting channels, incident operation and data safeguards."
+illustrative_wording_ja = "定義した有限履歴で権限付き終了がない責任は継続する。"
+illustrative_wording_en = "In the declared finite-trace model, a duty persists absent authorised closure."
+do_not_infer_ja = "実際の責任履行・法的帰属・事故報告証拠ではない。"
+do_not_infer_en = "Not proof of executed duties, legal responsibility attribution or incident reporting."
+
+[[reporting.sections]]
+section_id = "RF2-S5"
+section_number = 5
+title_ja = "コンテンツ認証及び来歴管理の仕組み"
+title_en = "Content authentication & provenance mechanisms"
+bridge_status = "NO_PROFILE_COVERAGE"
+haip_action_ids = [
+  "HAIP-A7",
+]
+supported_obligation_ids = []
+known_gap_obligation_ids = [
+  "O-GZ-A7-PROVENANCE",
+]
+evidence_ids = []
+profile_can_support_ja = "AI生成物の出所認証の証拠を提供しない。"
+profile_can_support_en = "No evidence of AI-content origin authentication."
+organisation_must_add_ja = "実際の出所認証技術・適用対象・運用証拠を別途確認する。"
+organisation_must_add_en = "Separately substantiate actual origin-authentication mechanisms, scope and operation."
+illustrative_wording_ja = "本Profileは出所認証を対象とする証拠を持たない。"
+illustrative_wording_en = "This profile provides no content-authentication evidence."
+do_not_infer_ja = "ハッシュ・証拠ID又は定理の真正性をAI生成物の出所認証としない。"
+do_not_infer_en = "Do not equate hashes, evidence IDs or formal proof checking with AI-content authentication."
+
+[[reporting.sections]]
+section_id = "RF2-S6"
+section_number = 6
+title_ja = "AI安全性の向上及び社会的リスク軽減のための研究・投資"
+title_en = "Research & investment to advance AI safety & mitigate societal risks"
+bridge_status = "LIMITED_CONTEXT_INPUT"
+haip_action_ids = [
+  "HAIP-A8",
+  "HAIP-A10",
+]
+supported_obligation_ids = [
+  "O-GZ-A8-JOINT-SUPPORT",
+  "O-GZ-A8-FOUR-WAY-BRIDGE",
+  "O-GZ-A10-SHARED-SEMANTICS",
+]
+known_gap_obligation_ids = [
+  "O-GZ-A8-INVESTMENT",
+  "O-GZ-A10-STANDARD",
+]
+evidence_ids = [
+  "E-GZ-BEACON",
+  "E-GZ-CONTRACT",
+  "E-GZ-AUDIT",
+  "E-GZ-CORE",
+  "E-GZ-CROSS-PROOF",
+  "E-GZ-CROSS-RECEIPT",
+  "E-GZ-CI",
+]
+profile_can_support_ja = "公開形式研究と限定モデル間接続の証拠。"
+profile_can_support_en = "Evidence of published formal research and conditional model connection."
+organisation_must_add_ja = "研究投資実態、適用先の実績、国際標準対応と実相互運用性。"
+organisation_must_add_en = "Actual research investment, applied outcomes, standards alignment and practical interoperability."
+illustrative_wording_ja = "宣言モデルを接続する形式証明とその版固定検証記録を示す。"
+illustrative_wording_en = "Pinned verification records support formal proofs connecting declared models."
+do_not_infer_ja = "継続投資、比較優位、標準適合又は独立認証としない。"
+do_not_infer_en = "Do not infer sustained investment, comparative superiority, standards compliance or independent certification."
+
+[[reporting.sections]]
+section_id = "RF2-S7"
+section_number = 7
+title_ja = "人類及び世界全体の利益の推進"
+title_en = "Advancing human and global interests"
+bridge_status = "LIMITED_CONTEXT_INPUT"
+haip_action_ids = [
+  "HAIP-A9",
+]
+supported_obligation_ids = [
+  "O-GZ-A9-BENEFIT-CONTEXT",
+]
+known_gap_obligation_ids = [
+  "O-GZ-A9-OUTCOME",
+]
+evidence_ids = [
+  "E-GZ-README",
+  "E-GZ-CORE",
+  "E-GZ-LOGISTICS",
+]
+profile_can_support_ja = "不確実性下で保証のある正当な判断を維持することを目的とする数理研究。"
+profile_can_support_en = "Mathematical research aimed at preserving justified decisions under uncertainty."
+organisation_must_add_ja = "実際の利用者・産業・社会への便益、衡平性と実測値。"
+organisation_must_add_en = "Actual user, industry and societal benefits, equity and measured outcomes."
+illustrative_wording_ja = "限定モデルで保証可能な選択肢を特徴づける研究を参考にする。"
+illustrative_wording_en = "The research characterises guaranteed choices in bounded models."
+do_not_infer_ja = "実際の社会・経済・環境便益を実証したとはしない。"
+do_not_infer_en = "Do not infer realised societal, economic or environmental benefit."

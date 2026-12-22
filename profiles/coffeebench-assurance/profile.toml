@@ -1,0 +1,972 @@
+# Machine-readable source of truth for the independent contributed research profile.
+# 公開済み証拠への限定的対応付け。原典・研究主体・協議会の役割と利用条件を分離する。
+
+schema_version = "haip-assurance-profile.v1"
+profile_id = "haip-profile.coffeebench-assurance.v1"
+slug = "coffeebench-assurance"
+version = "1.0.0"
+snapshot_date = "2026-12-22"
+title_ja = "AI経済活動の保証：CoffeeBench Assurance マッピング（関連技術研究）"
+title_en = "Economic Activity Assurance: CoffeeBench Assurance Mapping (Contributed Research)"
+publisher = "AI Assurance, Inc. (株式会社AIアシュアランス)"
+published = true
+public_claim_ja = "株式会社AIアシュアランスによる独立した公開研究を、HAACの関連技術研究として、広島AIプロセスの一部技術義務と版固定された証拠へ対応付けます。限定条件下の経済活動、実行許可・実行結果・責任の分離及び後付けの数理接続を扱い、保証の限界と否定的結果を明示します。"
+public_claim_en = "This contributed research profile maps independently published research by AI Assurance, Inc. to selected technical obligations of the Hiroshima AI Process with pinned evidence, distinguishing bounded economic activity, permission, effect and responsibility, the retrospective mathematical bridge, and limitations including negative results."
+non_claims_ja = ["G7、日本政府、OECD、HAIPの公式プロジェクト・認証・全面適合ではありません。", "HAACの共同研究又は独立第三者による認証・監査、特定技術の推奨ではありません。原典CoffeeBenchはSakana AIと有限責任 あずさ監査法人による成果であり、独立研究CoffeeBench Assuranceは原典の公式拡張、提携又は承認を意味しません。", "90日間の自律LLMベンチマーク、実際の経済活動の法的適正性又は監査意見、汎用的な不正検知、実運用・実世界データの真正性、組織全体のガバナンスを保証しません。", "Leanは明示されたモデル・前提及び記録射影を扱います。元実験のPython全体、実際のAI出力、証拠の真正性又は元実験時点の証明適用を立証しません。", "経済性の結果は限定された比較であり、弊社固有の因果的優位性、総金額削減、統計的非劣性又は一般的な優位性を示しません。", "本Profileへの収録による権利移転、新たな利用許諾（特許を含む）又は第三者ライセンスの変更はありません。", "Reporting v2ブリッジは技術資料の活用範囲を示すものであり、完成済み報告、提出可否、参加資格又は承認を判定しません。"]
+non_claims_en = ["Not an official G7, government, OECD or HAIP project, certification or full compliance claim.", "Not HAAC joint research, independent third-party certification/audit or a technology recommendation. Original CoffeeBench is by Sakana AI and KPMG AZSA LLC; CoffeeBench Assurance is independent, not an official extension, partnership or endorsement.", "No official 90-day autonomous LLM benchmark, legal adequacy or audit opinion, general fraud detection, real-world data authenticity, production readiness or organisation-wide governance is established.", "Lean concerns declared models and premises plus record projection; no whole-program Python or actual AI-output refinement, evidence authenticity, or use of the retrospective proof during the original study is established.", "The limited resource comparison establishes no proprietary causal advantage, monetary savings, statistical noninferiority or general superiority.", "Inclusion grants no new licence (including patent licence), transfers no rights and does not amend third-party terms.", "The Reporting v2 bridge provides bounded evidence-use guidance, not a completed report, eligibility or approval decision."]
+prohibited_claim_phrases = ["haip certified", "haip compliant", "official haip implementation", "oecd approved", "g7 approved", "full haip compliance", "広島aiプロセス完全準拠", "広島aiプロセス認証済み", "haip公式実装", "oecd公認", "g7公認", "公式coffeebench", "official coffeebench score", "official oecd reporting tool", "oecd公式報告ツール", "oecd提出承認済み"]
+
+[subject]
+scenario_ja = "固定合成経済環境を用いた独立研究における取引条件・判断根拠・責任継続、及び証拠依存の有限整数保証モデル。原典ベンチマーク及び後から構成した形式証明を区別。"
+scenario_en = "Independent research on trading conditions, judgment evidence and continuing responsibility in a fixed synthetic economy; a finite integer evidence-dependent assurance model. Distinguish the original benchmark from the retrospective proofs."
+
+[boundaries]
+forced_outside_profile_actions = []
+meta_assurance_not_direct_for_actions = []
+meta_assurance_not_evidence_for_reporting_sections = []
+reporting_sections_forced_no_profile_coverage = [5]
+
+[[components]]
+source_id = "SRC-CB"
+role = "PRIMARY_IMPLEMENTATION"
+description_ja = "独自研究の取引・責任再現・比較実験の公開記録及び限定モデルの後付け形式証明。"
+description_en = "Published records of the independent trade, responsibility replay and comparative studies plus retrospective restricted-model proofs."
+
+[[components]]
+source_id = "SRC-GRAY"
+role = "SUPPORTING_IMPLEMENTATION"
+description_ja = "四値意味論との接続に参照される版固定の形式モデル。実験に供給された資産ではない。"
+description_en = "Pinned formal Core model referenced by the four-way bridge, not a supplied experimental asset."
+
+[[sources]]
+id = "SRC-HAIP-CODE-2023"
+kind = "official_policy"
+title = "Hiroshima Process International Code of Conduct for Organizations Developing Advanced AI Systems"
+publisher = "Ministry of Foreign Affairs of Japan / G7 Hiroshima Process"
+url = "https://www.mofa.go.jp/files/100573473.pdf"
+as_of = "2026-12-22"
+
+[[sources]]
+id = "SRC-OECD-HAIP-V2"
+kind = "official_reporting_framework"
+title = "Hiroshima AI Process Reporting Framework, Version 2.0"
+publisher = "OECD.AI"
+url = "https://oecd.ai/en/transparency/overview"
+supporting_urls = ["https://oecd.ai/en/transparency/faq", "https://oecd.ai/en/transparency/instructions"]
+as_of = "2026-12-22"
+
+[[sources]]
+id = "SRC-CB"
+kind = "implementation_repository"
+title = "CoffeeBench Assurance"
+publisher = "AI Assurance, Inc. (株式会社AIアシュアランス)"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+commit_url = "https://github.com/GhostDriftTheory/coffeebench-assurance/commit/668b62a42add470ae84f5495f2199ed4a5a3be2b"
+as_of = "2026-12-22"
+version_note = "Independent research public edition; includes the 2026-12-19 retrospective four-way model bridge."
+
+[[sources]]
+id = "SRC-GRAY"
+kind = "formal_model_repository"
+title = "Gray-Zone Assurance (pinned Core dependency)"
+publisher = "AI Assurance, Inc. (株式会社AIアシュアランス)"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+commit_url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/commit/366c4f693faaed3382817fce00013fbe296aaa0a"
+as_of = "2026-12-22"
+version_note = "The exact Gray Core dependency specified by the bridge receipt; independent profile evidence, not empirical validation."
+
+[[sources]]
+id = "SRC-COFFEE-UPSTREAM"
+kind = "upstream_repository"
+title = "CoffeeBench v2"
+publisher = "Sakana AI and KPMG AZSA LLC"
+repository = "https://github.com/SakanaAI/CoffeeBench"
+commit = "9f9e732f7bce5d233ab5794822a32319cae2c416"
+commit_url = "https://github.com/SakanaAI/CoffeeBench/commit/9f9e732f7bce5d233ab5794822a32319cae2c416"
+as_of = "2026-12-22"
+version_note = "Upstream research environment used by the independent study; not an endorsement."
+
+[[evidence]]
+id = "E-HAIP-CODE"
+title_ja = "広島AIプロセス行動規範"
+title_en = "HAIP Code of Conduct"
+origin = "official_policy"
+mode = "POLICY_SOURCE"
+strength = 0
+source_pin_id = "SRC-HAIP-CODE-2023"
+url = "https://www.mofa.go.jp/files/100573473.pdf"
+claims = ["Defines the HAIP actions; not implementation evidence."]
+limitations = ["Not implementation evidence."]
+
+[[evidence]]
+id = "E-OECD-V2"
+title_ja = "OECD報告枠組みv2.0"
+title_en = "OECD Reporting Framework v2.0"
+origin = "official_policy"
+mode = "POLICY_SOURCE"
+strength = 0
+source_pin_id = "SRC-OECD-HAIP-V2"
+url = "https://oecd.ai/en/transparency/overview"
+claims = ["Defines reporting context; not acceptance or certification evidence."]
+limitations = ["Not implementation evidence."]
+
+[[evidence]]
+id = "E-CB-README"
+title_ja = "公開範囲・再現手順"
+title_en = "Public scope and reproduction directions"
+origin = "external_repository"
+mode = "PUBLIC_DOCUMENT"
+strength = 2
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/README.md"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "README.md"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/README.md"
+expected_sha256_lf = "806f49aa5a2efa940fa8952d5e8e7df297dbb262f6a538be293f6b4e6c312276"
+expected_size_bytes_lf = 29988
+claims = ["Documents research boundaries, comparison design, independent attribution and limits."]
+limitations = ["Documentation is not independent reexecution or a whole-program proof."]
+
+[[evidence]]
+id = "E-CB-REPORT"
+title_ja = "研究結果・否定的結果・方法"
+title_en = "Research report, negative findings and methods"
+origin = "external_repository"
+mode = "PUBLIC_DOCUMENT"
+strength = 2
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/REPORT.md"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "REPORT.md"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/REPORT.md"
+expected_sha256_lf = "b4009660e4e6e471a02d71e2d3e34055496a2b85df824a7df6eb3050ea7c83e2"
+expected_size_bytes_lf = 36580
+claims = ["Separates scripted native study, timed study, model proof and hypotheses; reports both comparators and an invalid first trial."]
+limitations = ["Not external audit or unrestricted economic superiority; sealed raw archive is not replayed by the mapping."]
+
+[[evidence]]
+id = "E-CB-RESULT"
+title_ja = "公開比較記録"
+title_en = "Published study result record"
+origin = "external_repository"
+mode = "EXPERIMENT_RECORD"
+strength = 3
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/RESULT.json"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "RESULT.json"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/RESULT.json"
+expected_sha256_lf = "14bf9c371bd84cdbf465e4bbe24a5577fbd3210e864b4c91fa52463e98681a42"
+expected_size_bytes_lf = 13483
+claims = ["Records completed 12/12 stages and 372 evaluated executions, two paired histories and a single seed, C/D trade results, and resource observations."]
+limitations = ["Self-published results; full archived replay is separate. No monetary cost or population effect."]
+
+[[evidence]]
+id = "E-CB-MANIFEST"
+title_ja = "公開物のマニフェスト"
+title_en = "Public release manifest"
+origin = "external_repository"
+mode = "PUBLIC_DOCUMENT"
+strength = 2
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/MANIFEST.json"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "MANIFEST.json"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/MANIFEST.json"
+expected_sha256_lf = "d79ce1c24c73f1f6ebf1e67cb5867293934692960d25da14ba5ef4a0356651ad"
+expected_size_bytes_lf = 2875
+claims = ["Records original-byte hashes and sizes of release files."]
+limitations = ["Hash commitments are not signatures, proof of input authenticity, or new replay; binary archive exceeds this mapping validator download limit."]
+
+[[evidence]]
+id = "E-CB-LEAN"
+title_ja = "有限経済保証モデルのLean証明"
+title_en = "Lean proof of finite economic assurance model"
+origin = "external_repository"
+mode = "FORMAL_MODEL_PROOF"
+strength = 4
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/CoffeeBenchAssurance.lean"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "formal/CoffeeBenchAssurance.lean"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/CoffeeBenchAssurance.lean"
+expected_sha256_lf = "54bbd28f5cec09b1c43fa6dffe9082f56fa59c55ff7384875c11ce80344dd04c"
+expected_size_bytes_lf = 12797
+claims = ["Formalizes raw certification, permission, evidence withdrawal, residual duty, effect and symbolic economic bounds."]
+limitations = ["Retrospective model proof, not whole Python refinement; only specified conditions."]
+
+[[evidence]]
+id = "E-CB-LEAN-RECEIPT"
+title_ja = "原形式モデルの検証記録"
+title_en = "Verification record of original formal model"
+origin = "external_repository"
+mode = "VERIFICATION_RECORD"
+strength = 3
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/VERIFICATION.json"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "formal/VERIFICATION.json"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/VERIFICATION.json"
+expected_sha256_lf = "01da7977c3804365fb828ed6a00631abecddac3a5ce964d371b55b742e747519"
+expected_size_bytes_lf = 12206
+claims = ["Captured PASS: Lean 4.19.0, 22 domain theorems, five generated record checks, six false claims rejected.", "Records native order, delivery/payment and four withdrawal projections."]
+limitations = ["Historical publisher-produced receipt; not third-party audit or new proof reexecution by the mapping."]
+
+[[evidence]]
+id = "E-CB-FORMAL-VERIFY"
+title_ja = "元形式証明の再検証手順"
+title_en = "Original formal rechecking implementation"
+origin = "external_repository"
+mode = "REPRODUCIBLE_IMPLEMENTATION"
+strength = 3
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/verify.py"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "formal/verify.py"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/verify.py"
+expected_sha256_lf = "347f8bb5b8bb7c5c9ce3fb8e5656f5296336eccb330e2cde68fbcad2be16509c"
+expected_size_bytes_lf = 20688
+claims = ["Provides procedure for rebuilding model graphs and replaying pinned projected records."]
+limitations = ["Source of the procedure alone does not prove it was executed here."]
+
+[[evidence]]
+id = "E-CB-BRIDGE"
+title_ja = "四値判定への接続証明"
+title_en = "Four-way judgment bridge"
+origin = "external_repository"
+mode = "FORMAL_MODEL_PROOF"
+strength = 4
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/gray_zone/CoffeeGrayBridge.lean"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "formal/gray_zone/CoffeeGrayBridge.lean"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/gray_zone/CoffeeGrayBridge.lean"
+expected_sha256_lf = "73629418a95041c9ae2d97fba9f48b65171fe87e4b1e09c54807437756088212"
+expected_size_bytes_lf = 17787
+claims = ["Connects finite integer-threshold projection with Gray-Zone Core, preserves prior permission, distinguishes empty and mixed sets."]
+limitations = ["Exact projection and same-key bucket-product premises; no historical Python refinement or original experimental use."]
+
+[[evidence]]
+id = "E-CB-BRIDGE-RECEIPT"
+title_ja = "12月19日の接続検証記録"
+title_en = "19 December bridge verification receipt"
+origin = "external_repository"
+mode = "VERIFICATION_RECORD"
+strength = 3
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/gray_zone/VERIFICATION.json"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "formal/gray_zone/VERIFICATION.json"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/gray_zone/VERIFICATION.json"
+expected_sha256_lf = "b5d93e0ca485be78d0f7fb95cbe49697c1262eb81a2971cff41c69e99128cc04"
+expected_size_bytes_lf = 6493
+claims = ["Publisher-recorded fresh model checks and finite regression, four negative claims rejected; input Coffee prior revision and Gray Core pinned."]
+limitations = ["Separate retrospective verification; not a fresh model-agent run or empirical superiority."]
+
+[[evidence]]
+id = "E-CB-BRIDGE-VERIFY"
+title_ja = "接続モデルの再検証手順"
+title_en = "Bridge rechecking implementation"
+origin = "external_repository"
+mode = "REPRODUCIBLE_IMPLEMENTATION"
+strength = 3
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/gray_zone/verify.py"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "formal/gray_zone/verify.py"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/formal/gray_zone/verify.py"
+expected_sha256_lf = "49df7a097a7e6d4b28e670970839d84083520a44c455c36f13fb702f0ab0de35"
+expected_size_bytes_lf = 16021
+claims = ["Rechecks pinned Coffee and Gray sources and finite controls."]
+limitations = ["No execution by mapping validator."]
+
+[[evidence]]
+id = "E-GRAY-CORE"
+title_ja = "接続先のGray-Zone Core"
+title_en = "Gray-Zone Core used by the bridge"
+origin = "external_repository"
+mode = "FORMAL_MODEL_PROOF"
+strength = 4
+source_pin_id = "SRC-GRAY"
+url = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance/blob/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone/Core.lean"
+repository = "https://github.com/GhostDriftTheory/beacon-gray-zone-assurance"
+commit = "366c4f693faaed3382817fce00013fbe296aaa0a"
+path = "GrayZone/Core.lean"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/beacon-gray-zone-assurance/366c4f693faaed3382817fce00013fbe296aaa0a/GrayZone/Core.lean"
+expected_sha256_lf = "b64d35ef8c28a4fbfae449ab2736698cfce32610eb80b840bf8c923893b2c708"
+expected_size_bytes_lf = 18224
+claims = ["The pinned Core contains nonempty guarantees and judgment-preserving definitions used by CoffeeGrayBridge."]
+limitations = ["Only Core at the declared revision; no validation of other profiles or real-world assumptions."]
+
+[[evidence]]
+id = "E-CB-WORKFLOW"
+title_ja = "公開物整合性CIと全検証の条件"
+title_en = "Integrity CI and full-suite conditions"
+origin = "external_repository"
+mode = "TEST_WORKFLOW"
+strength = 2
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/.github/workflows/verify.yml"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = ".github/workflows/verify.yml"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/.github/workflows/verify.yml"
+expected_sha256_lf = "b284cc23136d598a848e64f3fac15a80220aa5444c10abfc925f5822228b676a"
+expected_size_bytes_lf = 1570
+claims = ["Hosted push CI checks bytes and faults; full self-hosted suite only on explicit workflow_dispatch with full=true."]
+limitations = ["Hosted push success does not execute Lean or the full experimental replay."]
+
+[[evidence]]
+id = "E-CB-CI"
+title_ja = "公開物整合性CI実行記録"
+title_en = "Published artifact integrity CI run"
+origin = "external_repository"
+mode = "CI_RUN"
+strength = 3
+source_pin_id = "SRC-CB"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+run_id = 50417007251
+conclusion = "success"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/actions/runs/50417007251"
+workflow_path = ".github/workflows/verify.yml"
+claims = ["Integrity job succeeded for pinned public release bytes and archive/manifest fault checks."]
+limitations = ["Full self-hosted job was skipped; this is not Lean or full-suite verification."]
+
+[[evidence]]
+id = "E-CB-NOTICE"
+title_ja = "帰属・権利条件の注記"
+title_en = "Attribution and rights notice"
+origin = "external_repository"
+mode = "PUBLIC_DOCUMENT"
+strength = 2
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/NOTICE"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "NOTICE"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/NOTICE"
+expected_sha256_lf = "b40d7a5a700e3c944151cde9802ca8e9bbb372afc859e93b8295cf22b6140da8"
+expected_size_bytes_lf = 2898
+claims = ["Records upstream and independent research source attribution."]
+limitations = ["Does not establish third-party legal clearance or patent rights."]
+
+[[evidence]]
+id = "E-CB-LICENSE"
+title_ja = "独立研究の利用条件"
+title_en = "Independent research permission terms"
+origin = "external_repository"
+mode = "PUBLIC_DOCUMENT"
+strength = 2
+source_pin_id = "SRC-CB"
+url = "https://github.com/GhostDriftTheory/coffeebench-assurance/blob/668b62a42add470ae84f5495f2199ed4a5a3be2b/LICENSE"
+repository = "https://github.com/GhostDriftTheory/coffeebench-assurance"
+commit = "668b62a42add470ae84f5495f2199ed4a5a3be2b"
+path = "LICENSE"
+raw_url = "https://raw.githubusercontent.com/GhostDriftTheory/coffeebench-assurance/668b62a42add470ae84f5495f2199ed4a5a3be2b/LICENSE"
+expected_sha256_lf = "c76c9001d4976118398c9408da13707457291f92d2683738afd9a8181fda47e7"
+expected_size_bytes_lf = 15413
+claims = ["Distinguishes own research permissions from upstream Apache-2.0."]
+limitations = ["Mapping inclusion does not grant or amend permissions."]
+
+[[evidence]]
+id = "E-UPSTREAM-README"
+title_ja = "原典の研究範囲"
+title_en = "Upstream study scope"
+origin = "external_repository"
+mode = "PUBLIC_DOCUMENT"
+strength = 2
+source_pin_id = "SRC-COFFEE-UPSTREAM"
+url = "https://github.com/SakanaAI/CoffeeBench/blob/9f9e732f7bce5d233ab5794822a32319cae2c416/README.md"
+repository = "https://github.com/SakanaAI/CoffeeBench"
+commit = "9f9e732f7bce5d233ab5794822a32319cae2c416"
+path = "README.md"
+raw_url = "https://raw.githubusercontent.com/SakanaAI/CoffeeBench/9f9e732f7bce5d233ab5794822a32319cae2c416/README.md"
+expected_sha256_lf = "4cce936ccda0441db0549808d86f89927240d21cf0e208c0371593d0304bf72c"
+expected_size_bytes_lf = 10892
+claims = ["Describes original autonomous economic benchmark and KPI track."]
+limitations = ["Independent supplemental study is not an official benchmark score or endorsement."]
+
+[[evidence]]
+id = "E-UPSTREAM-LICENSE"
+title_ja = "原典ライセンス"
+title_en = "Upstream licence"
+origin = "external_repository"
+mode = "PUBLIC_DOCUMENT"
+strength = 2
+source_pin_id = "SRC-COFFEE-UPSTREAM"
+url = "https://github.com/SakanaAI/CoffeeBench/blob/9f9e732f7bce5d233ab5794822a32319cae2c416/LICENSE"
+repository = "https://github.com/SakanaAI/CoffeeBench"
+commit = "9f9e732f7bce5d233ab5794822a32319cae2c416"
+path = "LICENSE"
+raw_url = "https://raw.githubusercontent.com/SakanaAI/CoffeeBench/9f9e732f7bce5d233ab5794822a32319cae2c416/LICENSE"
+expected_sha256_lf = "205d59be70765f5c22e10c83bdb5dc0cc4f59fb438990baae2b6ddf877e4396e"
+expected_size_bytes_lf = 11357
+claims = ["Records Apache-2.0 terms of upstream CoffeeBench."]
+limitations = ["Does not change terms for AI Assurance, Inc. independently authored material."]
+
+[[obligations]]
+id = "M-CB-A1-THRESHOLD"
+obligation_id = "O-CB-A1-THRESHOLD"
+haip_action_id = "HAIP-A1"
+obligation_ja = "宣言した有限整数閾値モデルで整合候補が空でないこと及び上限条件を満たすことを保証成立の条件とし、原記録を用いる有限射影の検査と区別する。"
+obligation_en = "In the declared finite integer threshold model require nonempty compatible candidates and satisfaction of the threshold for certification; distinguish this from checks of projected records."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = ["E-CB-LEAN", "E-CB-LEAN-RECEIPT"]
+supporting_evidence_ids = ["E-CB-FORMAL-VERIFY"]
+gaps = []
+rationale_ja = "raw_certification_iff、empty_case_set_never_certifies及び記録検証記録はモデル内の主張を裏付ける。"
+rationale_en = "raw_certification_iff, empty_case_set_never_certifies and the recorded checks support the bounded model claim."
+
+[[obligations]]
+id = "M-CB-A1-FOUR-WAY"
+obligation_id = "O-CB-A1-FOUR-WAY"
+haip_action_id = "HAIP-A1"
+obligation_ja = "完全な同一文脈射影及び所定の整数閾値条件下で、非空の全成立・全不成立・成立不成立混在・整合候補なしを区別する。"
+obligation_en = "Under exact same-context projection and the specified integer threshold, distinguish nonempty universal satisfaction, nonempty universal violation, mixed outcomes and no compatible world."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = ["E-CB-BRIDGE", "E-CB-BRIDGE-RECEIPT", "E-GRAY-CORE"]
+supporting_evidence_ids = ["E-CB-BRIDGE-VERIFY"]
+gaps = []
+rationale_ja = "classification_spec、guaranteed_projection_iff、certificate_class_exact及び接続検証記録に対応。後付けモデルの定理。"
+rationale_en = "Supported by classification_spec, guaranteed_projection_iff, certificate_class_exact and the bridge receipt; retrospective model theorem."
+
+[[obligations]]
+id = "M-CB-A1-TRADE-CASES"
+obligation_id = "O-CB-A1-TRADE-CASES"
+haip_action_id = "HAIP-A1"
+obligation_ja = "宣言した追加証拠条件下での不適切な相互取引の阻止と正当な取引を維持する研究ケースを示す。"
+obligation_en = "Provide bounded comparative cases for blocking unjustified reciprocal trades while preserving legitimate trades under the added evidence contract."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = ["E-CB-REPORT", "E-CB-RESULT"]
+gaps = ["No official autonomous-agent trial, general fraud detection or full archive replay by this mapping."]
+rationale_ja = "11シナリオ・3アームのスクリプト実行に関する公開記録。両比較方式が期待結果に一致したが、未観測の意図は判定不可。"
+rationale_en = "Published record of 11 scenarios across three scripted arms; both assurance comparators agree with expectations, but unobserved intent remains undetermined."
+
+[[obligations]]
+id = "M-CB-A1-LIFECYCLE"
+obligation_id = "O-CB-A1-LIFECYCLE"
+haip_action_id = "HAIP-A1"
+obligation_ja = "実際のAI・業務システムのライフサイクル全体のリスク評価・軽減措置を行う。"
+obligation_en = "Evaluate and mitigate actual AI and business-system risks across the lifecycle."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = ["E-CB-README"]
+gaps = ["No deployment-specific risk and mitigation evaluation."]
+rationale_ja = "研究環境であり、実運用システム全体への評価がない。"
+rationale_en = "Research environment, not a lifecycle evaluation of a deployed system."
+
+[[obligations]]
+id = "M-CB-A2-WITHDRAWAL-RECHECK"
+obligation_id = "O-CB-A2-WITHDRAWAL-RECHECK"
+haip_action_id = "HAIP-A2"
+obligation_ja = "宣言モデルにおいて証拠撤回後に古い保証を無条件に再利用せず、同じ現在行表示だけでは将来の判定差を表現できない反例を確認する。"
+obligation_en = "In the declared model do not reuse stale certification unconditionally after withdrawal; establish a counterexample where identical displayed current rows cannot represent different subsequent permissions."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = ["E-CB-LEAN", "E-CB-LEAN-RECEIPT"]
+supporting_evidence_ids = ["E-CB-REPORT", "E-CB-RESULT"]
+gaps = []
+rationale_ja = "withdrawal_separates_permissions、no_current_rows_permission_decoder、withdrawal_invalidates_old_verdict及び4記録射影。強い従来型とDは双方4件正しい。"
+rationale_en = "The three withdrawal theorems and four projected records support the narrow claim; strong C and D both get all four reported cases right."
+
+[[obligations]]
+id = "M-CB-A2-INCIDENT-MONITOR"
+obligation_id = "O-CB-A2-INCIDENT-MONITOR"
+haip_action_id = "HAIP-A2"
+obligation_ja = "導入済みシステムの脆弱性・誤用・インシデントを監視し、報告及び改善する。"
+obligation_en = "Operate monitoring, reporting and mitigation of actual post-deployment vulnerability, misuse and incidents."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = ["E-CB-REPORT"]
+gaps = ["Operational incident and vulnerability processes are unverified."]
+rationale_ja = "証拠撤回のモデルは運用監視・対応体制の証明ではない。"
+rationale_en = "Model-level withdrawal is not operational incident monitoring."
+
+[[obligations]]
+id = "M-CB-A3-PUBLIC-REPORT"
+obligation_id = "O-CB-A3-PUBLIC-REPORT"
+haip_action_id = "HAIP-A3"
+obligation_ja = "研究目的、条件、比較方式、測定結果、否定的結果、有効範囲、形式証明の前提と検証手順を公開する。"
+obligation_en = "Publish the research scope and conditions, comparators, measured and negative results, proof premises, and verification directions."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 2
+evidence_ids = ["E-CB-README", "E-CB-REPORT", "E-CB-RESULT"]
+supporting_evidence_ids = ["E-CB-LEAN-RECEIPT", "E-CB-BRIDGE-RECEIPT"]
+gaps = []
+rationale_ja = "README・REPORT・RESULTは比較方式を共通条件で扱い、初回試行の無効理由と後付け証明の限界を明示する。"
+rationale_en = "Public reports describe comparable conditions, invalid first study and retrospective proof boundaries."
+
+[[obligations]]
+id = "M-CB-A3-SYSTEM-TRANSPARENCY"
+obligation_id = "O-CB-A3-SYSTEM-TRANSPARENCY"
+haip_action_id = "HAIP-A3"
+obligation_ja = "実際の高度AIシステムの能力・限界・リスクの包括的透明性報告を整備する。"
+obligation_en = "Provide comprehensive transparency reporting on actual advanced AI systems, their capabilities, limits and risks."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = ["E-CB-README"]
+gaps = ["No complete actual-system transparency report."]
+rationale_ja = "本研究の方法・結果の公開は実際のAIシステム全体の報告ではない。"
+rationale_en = "Publication of research is not a full system transparency report."
+
+[[obligations]]
+id = "M-CB-A4-PUBLIC-MATERIAL"
+obligation_id = "O-CB-A4-PUBLIC-MATERIAL"
+haip_action_id = "HAIP-A4"
+obligation_ja = "公開済みの検証可能な研究資料を出典・権利条件・制約付きで共有する。"
+obligation_en = "Share public inspectable research materials with attribution, terms and limitations."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 2
+evidence_ids = ["E-CB-REPORT", "E-CB-LEAN", "E-CB-BRIDGE", "E-CB-NOTICE", "E-CB-LICENSE"]
+supporting_evidence_ids = ["E-CB-FORMAL-VERIFY", "E-CB-BRIDGE-VERIFY", "E-UPSTREAM-README", "E-UPSTREAM-LICENSE"]
+gaps = []
+rationale_ja = "公開資料・証明・検証手順を参照でき、原典と独自成果の帰属を分離している。"
+rationale_en = "Research, proof and rechecking directions are available with upstream and independent attribution separated."
+
+[[obligations]]
+id = "M-CB-A4-INCIDENT-SHARING"
+obligation_id = "O-CB-A4-INCIDENT-SHARING"
+haip_action_id = "HAIP-A4"
+obligation_ja = "関連主体・当局等との実際の安全情報・インシデント報告の仕組みを実施する。"
+obligation_en = "Operate actual safety information and incident-reporting arrangements with affected parties and authorities."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = ["No actual incident-reporting programme demonstrated."]
+rationale_ja = "研究の公開とは異なる組織的義務。"
+rationale_en = "An organisational obligation distinct from research publication."
+
+[[obligations]]
+id = "M-CB-A5-PERMISSION"
+obligation_id = "O-CB-A5-PERMISSION"
+haip_action_id = "HAIP-A5"
+obligation_ja = "宣言したモデルで保証成立と有効なモデル・独立権限を分離し、四値化の前後で旧来の実行許可規則を変更しない。"
+obligation_en = "In the declared model separate guarantee satisfaction, availability and independent authority; preserve prior permission under the four-way extension."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = ["E-CB-LEAN", "E-CB-LEAN-RECEIPT", "E-CB-BRIDGE", "E-CB-BRIDGE-RECEIPT", "E-GRAY-CORE"]
+supporting_evidence_ids = []
+gaps = []
+rationale_ja = "revoked_recipient_never_allowed、unavailable_model_never_allowed、permission_iff及びlegacy_projectionを参照。モデル上の許可のみ。"
+rationale_en = "Supported by revoked_recipient_never_allowed, unavailable_model_never_allowed, permission_iff and legacy_projection; model-level permission only."
+
+[[obligations]]
+id = "M-CB-A5-EFFECT-DUTY"
+obligation_id = "O-CB-A5-EFFECT-DUTY"
+haip_action_id = "HAIP-A5"
+obligation_ja = "固定納品モデルでは実行許可だけで効果確定とせず、適用された条件下で残存納品義務を支払・レビュー・移転だけで消去しない。"
+obligation_en = "In the fixed shipment model permission alone does not establish effect; payment, review or transfer alone does not erase residual delivery duty under its specified conditions."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = ["E-CB-LEAN", "E-CB-LEAN-RECEIPT"]
+supporting_evidence_ids = ["E-CB-BRIDGE-RECEIPT"]
+gaps = []
+rationale_ja = "payment_review_transfer_cannot_erase_short_delivery、permission_alone_is_not_effect_confirmation、native_payment_and_remaining_duty及び10/7/3kgの記録射影。別の有効な契約終了は対象外。"
+rationale_en = "Supported by the named duty/effect theorems and 10/7/3 kg record projection. Valid cancellation, waiver or settlement is outside the model."
+
+[[obligations]]
+id = "M-CB-A5-ORGANISATION"
+obligation_id = "O-CB-A5-ORGANISATION"
+haip_action_id = "HAIP-A5"
+obligation_ja = "組織のリスク管理方針・責任者・権限管理体制を制定し、運用及び更新する。"
+obligation_en = "Establish, operate and update organisational risk policies, accountable roles and authorization arrangements."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = ["No organisational policy, training, oversight or operating governance evidence."]
+rationale_ja = "論理的権限の形式化は権限の実在や組織管理の証明ではない。"
+rationale_en = "Logical authority is not proof of actual authority or organisational governance."
+
+[[obligations]]
+id = "M-CB-A6-LOGICAL-AUTH"
+obligation_id = "O-CB-A6-LOGICAL-AUTH"
+haip_action_id = "HAIP-A6"
+obligation_ja = "論理上の利用可能性・独立権限ゲートを限定的なアクセス判断の研究資料として提供する。"
+obligation_en = "Provide the logical availability and independent-authority gates as research context for restricted access decisions."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = ["E-CB-LEAN", "E-CB-LEAN-RECEIPT", "E-CB-BRIDGE", "E-CB-BRIDGE-RECEIPT", "E-GRAY-CORE"]
+gaps = ["No deployed identity assurance, access-control enforcement or broader cybersecurity security evaluation."]
+rationale_ja = "論理的な実行許可条件を物理・サイバーセキュリティに読み替えない。"
+rationale_en = "Logical permission conditions are not physical or cybersecurity controls."
+
+[[obligations]]
+id = "M-CB-A6-SECURITY"
+obligation_id = "O-CB-A6-SECURITY"
+haip_action_id = "HAIP-A6"
+obligation_ja = "本番の物理・サイバー・内部脅威・アクセス制御の保護措置を実証する。"
+obligation_en = "Demonstrate robust production physical, cyber, insider-threat and access controls."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = ["Actual security measures and their effectiveness are unverified."]
+rationale_ja = "実運用されるセキュリティ基盤が評価されていない。"
+rationale_en = "No deployed security infrastructure evaluated."
+
+[[obligations]]
+id = "M-CB-A7-CONTENT-AUTH"
+obligation_id = "O-CB-A7-CONTENT-AUTH"
+haip_action_id = "HAIP-A7"
+obligation_ja = "AI生成物を識別する信頼できる認証・来歴管理を実装する。"
+obligation_en = "Implement reliable AI-generated content authentication and provenance."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = ["No generated-content authentication or provenance implementation."]
+rationale_ja = "研究記録のハッシュとAI生成物の真正性は別。"
+rationale_en = "Research record hashes do not authenticate AI-generated content."
+
+[[obligations]]
+id = "M-CB-A8-RESEARCH"
+obligation_id = "O-CB-A8-RESEARCH"
+haip_action_id = "HAIP-A8"
+obligation_ja = "公開された再現可能な技術資料をAIの経済活動と責任の保証に関する研究証拠として利用する。"
+obligation_en = "Use inspectable public technical materials as evidence of research on assurance of AI economic activity and responsibility."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = ["E-CB-REPORT", "E-CB-RESULT", "E-CB-LEAN", "E-CB-LEAN-RECEIPT", "E-CB-BRIDGE", "E-CB-BRIDGE-RECEIPT", "E-GRAY-CORE"]
+gaps = ["No independent evaluation of organisational research priority, broader safety investment or deployment effectiveness."]
+rationale_ja = "元実験と事後の形式モデルは別であり、両者を一体で実施した研究としない。"
+rationale_en = "Separate the study and retrospective formal model, not an integrated experiment."
+
+[[obligations]]
+id = "M-CB-A8-RESOURCE"
+obligation_id = "O-CB-A8-RESOURCE"
+haip_action_id = "HAIP-A8"
+obligation_ja = "同等の所定品質条件下での実装負担・保証維持負担を限定された比較として記録し、相反する結果と未立証事項を保持する。"
+obligation_en = "Record implementation and assurance-maintenance burden as a limited comparison at the declared quality condition, retaining contrary findings and unestablished claims."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = ["E-CB-REPORT", "E-CB-RESULT", "E-CB-LEAN", "E-CB-LEAN-RECEIPT"]
+gaps = ["No monetary cost, statistical noninferiority, population effect, or unchanged proof-kernel reuse causality."]
+rationale_ja = "12段階/372評価実行、2対応履歴/1seed、実装時間・総トークン減と非キャッシュ入力・別実行負担増。総金額未確定、弊社固有の因果優位は未立証。"
+rationale_en = "12 stages/372 executions, two paired histories/one seed, reduced elapsed time and total tokens with higher noncached input and extra separate runtime burden; total monetary cost and proprietary causal advantage unestablished."
+
+[[obligations]]
+id = "M-CB-A8-INVESTMENT"
+obligation_id = "O-CB-A8-INVESTMENT"
+haip_action_id = "HAIP-A8"
+obligation_ja = "安全性・社会的リスク軽減の研究投資を優先し、組織で継続・評価する。"
+obligation_en = "Prioritise, sustain and assess organisational research investment in safety and societal-risk mitigation."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = ["No organisational investment priorities or outcomes established."]
+rationale_ja = "研究の存在から組織全体の投資優先順位・継続性を推定しない。"
+rationale_en = "Research availability does not prove investment priority or sustainability."
+
+[[obligations]]
+id = "M-CB-A9-PUBLIC-INTEREST"
+obligation_id = "O-CB-A9-PUBLIC-INTEREST"
+haip_action_id = "HAIP-A9"
+obligation_ja = "不適切な取引の抑制と許容される経済活動の維持、未履行責任の明示を公共的な研究課題とする。"
+obligation_en = "Study suppression of unjustified activity, preservation of permitted activity and retention of outstanding duty as public-interest research problems."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = ["E-CB-REPORT", "E-CB-RESULT", "E-CB-LEAN", "E-CB-LEAN-RECEIPT"]
+gaps = ["No demonstrated real-world human, economic or societal benefits or impact evaluation."]
+rationale_ja = "宣言した証拠・権限条件での例で、法的・社会的適正性、実組織での便益を推論しない。"
+rationale_en = "Examples use declared evidence and policy conditions, not legal or societal legitimacy or actual organisational benefits."
+
+[[obligations]]
+id = "M-CB-A9-IMPACT"
+obligation_id = "O-CB-A9-IMPACT"
+haip_action_id = "HAIP-A9"
+obligation_ja = "世界的課題・人間の利益に対する実際の効果、利用者及び社会への影響を評価する。"
+obligation_en = "Evaluate actual contributions to human or global interests and impacts on users and society."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = ["Real-world outcomes and impacts are not measured."]
+rationale_ja = "限定合成モデルのみ。"
+rationale_en = "Only a bounded synthetic model is represented."
+
+[[obligations]]
+id = "M-CB-A10-BRIDGE"
+obligation_id = "O-CB-A10-BRIDGE"
+haip_action_id = "HAIP-A10"
+obligation_ja = "経済活動と不確実性下の保証のモデルを共通の判定意味論で接続する研究資料を公開する。"
+obligation_en = "Publish research connecting economic and uncertainty assurance models by common judgment semantics."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "SUPPORTING_ONLY"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = ["E-CB-BRIDGE", "E-CB-BRIDGE-RECEIPT", "E-GRAY-CORE"]
+gaps = ["No international-standard adoption, protocol interoperability or implementation conformance demonstration."]
+rationale_ja = "完全射影・同一キーの積構造・整数閾値などの前提が必要であり、国際技術標準又は他環境での相互運用ではない。"
+rationale_en = "Exact projection, same-key product and integer threshold premises are necessary; not international-standard conformity or real interoperability."
+
+[[obligations]]
+id = "M-CB-A10-STANDARDS"
+obligation_id = "O-CB-A10-STANDARDS"
+haip_action_id = "HAIP-A10"
+obligation_ja = "国際技術標準への実際の参加・採用・相互運用性を実証する。"
+obligation_en = "Demonstrate actual participation in standards work, adoption and operational interoperability."
+applicability = "IN_SCOPE_ORGANISATIONAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = ["No standards adoption or operational interoperability evidence."]
+rationale_ja = "共通数理と正式規格の適合を区別する。"
+rationale_en = "Common mathematics is not formal standards conformity."
+
+[[obligations]]
+id = "M-CB-A11-RELEASE-INTEGRITY"
+obligation_id = "O-CB-A11-RELEASE-INTEGRITY"
+haip_action_id = "HAIP-A11"
+obligation_ja = "公開検証対象のテキストと公開マニフェストを版固定し、配布物の整合性CIの成功がどの工程か識別する。"
+obligation_en = "Pin public verification text and the manifest and identify the specific successful release integrity CI stage."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 3
+evidence_ids = ["E-CB-MANIFEST", "E-CB-WORKFLOW", "E-CB-CI"]
+supporting_evidence_ids = []
+gaps = []
+rationale_ja = "公開CIは配布物整合性とアーカイブ/マニフェスト異常の検査に成功した。全検証ジョブは未実行。入力真正性等を含めない限定義務。"
+rationale_en = "Public CI succeeded on released-byte and archive/manifest fault checks; full job was skipped. The obligation does not cover input authenticity."
+
+[[obligations]]
+id = "M-CB-A11-EVIDENCE-QUALITY"
+obligation_id = "O-CB-A11-EVIDENCE-QUALITY"
+haip_action_id = "HAIP-A11"
+obligation_ja = "宣言された有限モデルにおいて、現在行だけでは不十分な反例と、四値判定に際して証拠の非空・完全射影を要求することを形式的に示す。"
+obligation_en = "Formally establish the insufficiency counterexample for current rows alone and the role of nonemptiness and exact projection in four-way judgment."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 4
+evidence_ids = ["E-CB-LEAN", "E-CB-LEAN-RECEIPT", "E-CB-BRIDGE", "E-CB-BRIDGE-RECEIPT", "E-GRAY-CORE"]
+supporting_evidence_ids = []
+gaps = []
+rationale_ja = "no_current_rows_permission_decoder、worlds_nonempty_iff、guaranteed_projection_iffを限定した入力品質義務に対応付ける。"
+rationale_en = "Scoped input-quality obligation supported by no_current_rows_permission_decoder, worlds_nonempty_iff and guaranteed_projection_iff."
+
+[[obligations]]
+id = "M-CB-A11-RIGHTS-ATTRIBUTION"
+obligation_id = "O-CB-A11-RIGHTS-ATTRIBUTION"
+haip_action_id = "HAIP-A11"
+obligation_ja = "公開研究資料の原典帰属と各利用条件を明示し、独自研究と原典のライセンスを区別する。"
+obligation_en = "Document source attribution and applicable terms, distinguishing independent research and upstream licensing."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "DIRECT"
+minimum_evidence_strength = 2
+evidence_ids = ["E-CB-NOTICE", "E-CB-LICENSE", "E-UPSTREAM-LICENSE"]
+supporting_evidence_ids = ["E-UPSTREAM-README"]
+gaps = []
+rationale_ja = "NOTICEとLICENSE、原典のLICENSEで明示した権利条件の記載を確認できる。法的クリアランスを示さない。"
+rationale_en = "Notices and licence documents provide attribution and the stated terms, not legal clearance."
+
+[[obligations]]
+id = "M-CB-A11-REAL-DATA"
+obligation_id = "O-CB-A11-REAL-DATA"
+haip_action_id = "HAIP-A11"
+obligation_ja = "実データの取得・真正性・品質・プライバシー・知的財産を保護し、権利クリアランスを別途確認する。"
+obligation_en = "Protect actual data collection, authenticity, quality, privacy and intellectual property; independently establish rights clearance."
+applicability = "IN_SCOPE_TECHNICAL"
+assessment = "NOT_COVERED"
+minimum_evidence_strength = 0
+evidence_ids = []
+supporting_evidence_ids = []
+gaps = ["Actual data governance, privacy, security, and IP clearance remain unassessed."]
+rationale_ja = "論理的証拠十分性と公開物の整合性・権利表記は現実のデータ保護を証明しない。"
+rationale_en = "Logical sufficiency, artifact integrity and rights notices do not verify real data protection."
+
+[reporting]
+bridge_id = "coffeebench-assurance-reporting-v2-bridge.v1"
+snapshot_date = "2026-12-22"
+official_source_id = "SRC-OECD-HAIP-V2"
+purpose_ja = "限定された技術義務と公開証拠がReporting v2の各セクションの参考となる範囲を示します。"
+purpose_en = "Identify the bounded use of scoped technical obligations and public evidence as inputs to Reporting v2 sections."
+not_a_submission_tool_ja = "質問票・完成済み報告・提出・参加資格・承認・認証の判定は行いません。"
+not_a_submission_tool_en = "Not a questionnaire, completed report, submission, eligibility, approval or certification tool."
+
+[[reporting.scope_checks]]
+id = "SCOPE-AI-SYSTEM"
+question_ja = "実際の対象AIシステム、報告組織の役割、証拠の適用条件は何か。"
+question_en = "What actual AI system, organisational role, and evidence conditions are in scope?"
+rule_ja = "本Profileは合成環境に関する独立研究及び事後の限定形式モデルであり、実際の対象システム・参加資格・運用状況は別途確認します。"
+rule_en = "This independent synthetic study and retrospective restricted model cannot establish actual system scope, eligibility or operating conditions."
+
+[[reporting.sections]]
+section_id = "RF2-S1"
+section_number = 1
+title_ja = "リスクの特定及び評価"
+title_en = "Risk identification and evaluation"
+bridge_status = "TECHNICAL_EVIDENCE_INPUT"
+haip_action_ids = ["HAIP-A1", "HAIP-A11"]
+supported_obligation_ids = ["O-CB-A1-THRESHOLD", "O-CB-A1-FOUR-WAY", "O-CB-A1-TRADE-CASES", "O-CB-A11-EVIDENCE-QUALITY"]
+known_gap_obligation_ids = ["O-CB-A1-LIFECYCLE", "O-CB-A11-REAL-DATA"]
+evidence_ids = ["E-CB-LEAN", "E-CB-LEAN-RECEIPT", "E-CB-BRIDGE", "E-CB-BRIDGE-RECEIPT", "E-GRAY-CORE", "E-CB-REPORT", "E-CB-RESULT"]
+profile_can_support_ja = "有限整数モデルの保証、非空性・四値判定、限定取引リスク研究。"
+profile_can_support_en = "Finite-model assurance, nonemptiness/four-way judgment and bounded trading-risk study."
+organisation_must_add_ja = "実際のリスク一覧、利用文脈、評価・対策・データの妥当性。"
+organisation_must_add_en = "Actual risks, use context, evaluation, mitigation and validity of data."
+illustrative_wording_ja = "宣言したモデルで証拠条件と判断を評価した。"
+illustrative_wording_en = "We evaluated declared model-level evidence conditions and judgment."
+do_not_infer_ja = "実運用のAI安全性や取引一般の適正性を推論しない。"
+do_not_infer_en = "Do not infer actual AI safety or general trading legitimacy."
+
+[[reporting.sections]]
+section_id = "RF2-S2"
+section_number = 2
+title_ja = "リスク管理及び情報セキュリティ"
+title_en = "Risk management and information security"
+bridge_status = "TECHNICAL_EVIDENCE_INPUT"
+haip_action_ids = ["HAIP-A1", "HAIP-A2", "HAIP-A5", "HAIP-A6", "HAIP-A10", "HAIP-A11"]
+supported_obligation_ids = ["O-CB-A2-WITHDRAWAL-RECHECK", "O-CB-A5-PERMISSION", "O-CB-A5-EFFECT-DUTY", "O-CB-A6-LOGICAL-AUTH", "O-CB-A11-RELEASE-INTEGRITY"]
+known_gap_obligation_ids = ["O-CB-A2-INCIDENT-MONITOR", "O-CB-A5-ORGANISATION", "O-CB-A6-SECURITY", "O-CB-A10-STANDARDS", "O-CB-A11-REAL-DATA"]
+evidence_ids = ["E-CB-LEAN", "E-CB-LEAN-RECEIPT", "E-CB-BRIDGE", "E-CB-BRIDGE-RECEIPT", "E-GRAY-CORE", "E-CB-MANIFEST", "E-CB-WORKFLOW", "E-CB-CI"]
+profile_can_support_ja = "論理的な許可、証拠撤回、未履行責任及び公開物整合性の技術的資料。"
+profile_can_support_en = "Logical permission, withdrawal, outstanding duty and public artifact integrity."
+organisation_must_add_ja = "実際のセキュリティ・権限・監視・データ対応。"
+organisation_must_add_en = "Deployed security, actual authority, monitoring and data arrangements."
+illustrative_wording_ja = "宣言したモデルで許可と効果・責任を分離した。"
+illustrative_wording_en = "We separated permission, effect and duty under the declared model."
+do_not_infer_ja = "実際のアクセス制御、サイバー防御、リスク管理体制の確立を推論しない。"
+do_not_infer_en = "Do not infer deployed access control, cybersecurity or completed risk management."
+
+[[reporting.sections]]
+section_id = "RF2-S3"
+section_number = 3
+title_ja = "高度AIシステムに関する透明性報告"
+title_en = "Transparency reporting on advanced AI systems"
+bridge_status = "LIMITED_CONTEXT_INPUT"
+haip_action_ids = ["HAIP-A3", "HAIP-A4"]
+supported_obligation_ids = ["O-CB-A3-PUBLIC-REPORT", "O-CB-A4-PUBLIC-MATERIAL"]
+known_gap_obligation_ids = ["O-CB-A3-SYSTEM-TRANSPARENCY", "O-CB-A4-INCIDENT-SHARING"]
+evidence_ids = ["E-CB-README", "E-CB-REPORT", "E-CB-RESULT", "E-CB-NOTICE", "E-CB-BRIDGE-RECEIPT"]
+profile_can_support_ja = "研究内容・方法・制約・評価結果の公開記録。"
+profile_can_support_en = "Published research methods, limitations and results."
+organisation_must_add_ja = "対象高度AIシステムの能力・リスク・利用境界と必要な開示。"
+organisation_must_add_en = "Actual system capabilities, risks, use boundaries and disclosures."
+illustrative_wording_ja = "限定研究の方法と否定的結果を含めて公開した。"
+illustrative_wording_en = "We published bounded methods and negative results."
+do_not_infer_ja = "完全な透明性報告又は公式提出を推論しない。"
+do_not_infer_en = "Do not infer a complete transparency report or submission."
+
+[[reporting.sections]]
+section_id = "RF2-S4"
+section_number = 4
+title_ja = "組織ガバナンス、インシデント管理及び透明性"
+title_en = "Organizational governance, incident management, and transparency"
+bridge_status = "LIMITED_CONTEXT_INPUT"
+haip_action_ids = ["HAIP-A2", "HAIP-A4", "HAIP-A5", "HAIP-A11"]
+supported_obligation_ids = ["O-CB-A2-WITHDRAWAL-RECHECK", "O-CB-A4-PUBLIC-MATERIAL", "O-CB-A5-PERMISSION", "O-CB-A5-EFFECT-DUTY"]
+known_gap_obligation_ids = ["O-CB-A2-INCIDENT-MONITOR", "O-CB-A4-INCIDENT-SHARING", "O-CB-A5-ORGANISATION", "O-CB-A11-REAL-DATA"]
+evidence_ids = ["E-CB-LEAN", "E-CB-LEAN-RECEIPT", "E-CB-BRIDGE", "E-CB-BRIDGE-RECEIPT", "E-GRAY-CORE", "E-CB-REPORT", "E-CB-NOTICE"]
+profile_can_support_ja = "限定モデルの権限・責任・再判定と公開資料。"
+profile_can_support_en = "Bounded authority, duty, reevaluation and public materials."
+organisation_must_add_ja = "役割・責任の実在、組織方針、事故報告・是正。"
+organisation_must_add_en = "Actual roles/authority, organisational policies, incident reporting and remediation."
+illustrative_wording_ja = "証拠撤回後の判断と未履行責任を区別した研究資料がある。"
+illustrative_wording_en = "Research materials distinguish withdrawal reevaluation and unresolved duty."
+do_not_infer_ja = "組織全体の管理体制又はインシデント対応を推論しない。"
+do_not_infer_en = "Do not infer organisational governance or incident response."
+
+[[reporting.sections]]
+section_id = "RF2-S5"
+section_number = 5
+title_ja = "コンテンツ認証及び来歴管理の仕組み"
+title_en = "Content authentication & provenance mechanisms"
+bridge_status = "NO_PROFILE_COVERAGE"
+haip_action_ids = ["HAIP-A7"]
+supported_obligation_ids = []
+known_gap_obligation_ids = ["O-CB-A7-CONTENT-AUTH"]
+evidence_ids = []
+profile_can_support_ja = "本Profileで裏付ける対象はない。"
+profile_can_support_en = "No evidence coverage in this profile."
+organisation_must_add_ja = "生成物認証・来歴機構とその評価。"
+organisation_must_add_en = "Generated-content authentication/provenance and evaluation."
+illustrative_wording_ja = "本ProfileはAI生成物の真正性を保証しない。"
+illustrative_wording_en = "This profile does not authenticate AI-generated content."
+do_not_infer_ja = "ハッシュを生成元の真正性としない。"
+do_not_infer_en = "Do not equate hashes with origin authenticity."
+
+[[reporting.sections]]
+section_id = "RF2-S6"
+section_number = 6
+title_ja = "AI安全性の向上及び社会的リスク軽減のための研究・投資"
+title_en = "Research & investment to advance AI safety & mitigate societal risks"
+bridge_status = "LIMITED_CONTEXT_INPUT"
+haip_action_ids = ["HAIP-A8"]
+supported_obligation_ids = ["O-CB-A8-RESEARCH", "O-CB-A8-RESOURCE"]
+known_gap_obligation_ids = ["O-CB-A8-INVESTMENT"]
+evidence_ids = ["E-CB-REPORT", "E-CB-RESULT", "E-CB-LEAN", "E-CB-LEAN-RECEIPT", "E-CB-BRIDGE", "E-CB-BRIDGE-RECEIPT", "E-GRAY-CORE"]
+profile_can_support_ja = "安全・責任に関連する公開研究、限定実験と形式モデルの比較資料。"
+profile_can_support_en = "Public research relevant to safety and responsibility; bounded studies and formal models."
+organisation_must_add_ja = "組織の研究投資、優先度、実績・効果の根拠。"
+organisation_must_add_en = "Organisational investment, priorities and outcome evidence."
+illustrative_wording_ja = "宣言した条件で比較を行い、経済性の限界とモデル証明を区別した。"
+illustrative_wording_en = "We separated scoped comparison limits from model proof."
+do_not_infer_ja = "研究投資の優先順位又は一般的経済優位性を推論しない。"
+do_not_infer_en = "Do not infer investment priority or general economic superiority."
+
+[[reporting.sections]]
+section_id = "RF2-S7"
+section_number = 7
+title_ja = "人類及び世界全体の利益の推進"
+title_en = "Advancing human and global interests"
+bridge_status = "LIMITED_CONTEXT_INPUT"
+haip_action_ids = ["HAIP-A9"]
+supported_obligation_ids = ["O-CB-A9-PUBLIC-INTEREST"]
+known_gap_obligation_ids = ["O-CB-A9-IMPACT"]
+evidence_ids = ["E-CB-REPORT", "E-CB-RESULT", "E-CB-LEAN", "E-CB-LEAN-RECEIPT"]
+profile_can_support_ja = "企業活動の健全性・許容される活動・未履行責任を扱う公共的課題の研究。"
+profile_can_support_en = "Research on public-interest issues of integrity, permitted activity and unfinished responsibility."
+organisation_must_add_ja = "対象者・人間及び社会への実際の影響・便益。"
+organisation_must_add_en = "Actual impact and benefits for affected people and society."
+illustrative_wording_ja = "合成環境で所定の取引・責任条件を検討した。"
+illustrative_wording_en = "We examined prescribed trade and duty conditions in a synthetic environment."
+do_not_infer_ja = "現実社会での便益・公正性・法的適正性を推論しない。"
+do_not_infer_en = "Do not infer real societal benefits, fairness or legal adequacy."
